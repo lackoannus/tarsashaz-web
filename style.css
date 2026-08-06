@@ -1,73 +1,139 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+  --galeria-gap: clamp(20px, 5vw, 55px);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f2ece1;
-    color: #2c2522;
-    line-height: 1.6;
-
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f2ece1;
+  color: #2c2522;
+  line-height: 1.6;
 }
-.fomenu{
-    display: flex;
-    justify-content: flex-end; 
-    align-items: center;
-    padding: 20px 80px;
-    background-color: #f2ece1; 
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    position: relative;
-    margin-top: 0;
-    border-bottom: 2px #b89778 solid;
-
+.fomenu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(10px, 2vw, 20px) clamp(20px, 5vw, 80px);
+  background-color: #f2ece1;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 2px #b89778 solid;
 }
 .fomenu a {
-    text-decoration: none;
-    color: #2c2522;
-    margin-left: 30px;
-    font-weight: 500;
-    transition: color 0.3s ease;
+  text-decoration: none;
+  color: #2c2522;
+  margin-left: clamp(15px, 3vw, 50px);
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  font-weight: 500;
+  transition: color 0.3s ease;
 }
 
 .fomenu a:hover {
-    color: #b89778;
+  color: #b89778;
 }
-
+/* HERO */
 .hero-resz {
-    min-height: 70vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 40px 20px;
-    background-color: #f2ece1;
-    border-bottom: 1px solid #e6dccf;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: clamp(20px, 5vw, 50px) clamp(15px, 3vw, 30px);
+  background-color: #f2ece1;
 }
 
 .hero-tartalom h1 {
-    font-size: 3rem;
-    font-weight: 600;
-    letter-spacing: -0.5px;
-    margin-bottom: 20px;
-    color: #2c2522;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin-bottom: clamp(10px, 2vw, 25px);
+  color: #2c2522;
 }
 
+/* GOMB */
 .nagygomb {
-    display: inline-block;
-    background-color: #2c2522; 
-    color: #f7f4ef;
-    padding: 14px 32px;
-    border-radius: 30px; 
-    text-decoration: none;
-    font-weight: 500;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+  display: inline-block;
+  background-color: #2c2522;
+  color: #f7f4ef;
+  padding: clamp(12px, 2vw, 14px) clamp(24px, 5vw, 35px);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 500;
+  transition:
+    background-color 0.3s ease,
+    transform 0.2s ease;
 }
 
 .nagygomb:hover {
-    background-color: #b89778; 
-    transform: translateY(-2px); 
+  background-color: #b89778;
+  transform: translateY(-2px);
+}
+/* GALERIA */
+.galeria-resz {
+  padding: clamp(40px, 8vw, 80px);
+  text-align: center;
+  overflow: hidden;
+}
+
+.galeria-resz h2 {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  color: #2c2522;
+  margin-bottom: clamp(20px, 5vw, 40px);
+  font-weight: 600;
+}
+
+.slide {
+  position: relative;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0px auto;
+}
+.kepgaleria {
+  display: flex;
+  gap: var(--galeria-gap);
+  transition: transform 0.6s cubic-bezier(0.5, 1, 0.5, 1);
+  width: 100%;
+}
+.kepgaleria img {
+  width: 100%;
+  flex: 0 0 100%;
+  border-radius: clamp(6px, 1vw, 10px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+/* LAPOZÓk */
+.balra,
+.jobbra {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(44, 37, 34, 0.3);
+  color: #f7f4ef;
+  border: none;
+  padding: clamp(12px, 2vw, 20px) clamp(16px, 2.5vw, 25px);
+  cursor: pointer;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  border-radius: 40%;
+  transition: background-color 0.6s ease;
+  z-index: 10;
+}
+
+.balra:hover,
+.jobbra:hover {
+  background-color: rgba(184, 151, 120, 0.75);
+}
+
+.balra {
+  left: clamp(10px, 2vw, 20px);
+}
+
+.jobbra {
+  right: clamp(10px, 2vw, 20px);
 }
