@@ -1,72 +1,424 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hu">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Konstantin 29</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
-</head>
-<body>
-    <header id="fooldal" class="hero-resz">
-        <nav class="fomenu"> 
-            <a href="#galeria">Galéria</a>
-            <a href="#koncepcio">Koncepció</a>
-            <a href="#jellemzok">Jellemzők</a>
-            <a href="#lakasok">Lakások</a>
-            <a href="#referencia">Referenciánk</a>
-        </nav>
-        <div class="hero-tartalom">
-            <h1>Konstantin utca 29.</h1>
-            <a href="#lakasok" class="nagygomb">elerheto lakasaink</a>
-        </div>
-    </header>
-    <section id="galeria" class="galeria-resz">
-        <h2>Látványtervek és utcaképek</h2>
+  </head>
+  <body>
+    <nav class="fomenu">
+      <a href="#koncepcio">Koncepció</a>
+      <a href="#elhelyezkedes">Elhelyezkedés</a>
+      <a href="#lakasok">Lakások</a>
+      <a href="#jellemzok">Prémium jellemzők</a>
+      <a href="#galeria">Galéria</a>
+      <a href="#referencia">Referenciák</a>
+      <a href="#kapcsolat">Kapcsolat</a>
+    </nav>
 
-        <div class="slide">
+    <header id="fooldal" class="hero-resz">
+      <div class="hero-tartalom">
+        <span class="alcim">Prémium lakókörnyezet</span>
+        <h1>Konstantin 29.</h1>
+        <p>
+          Fedezze fel a modern eleganciát és a kompromisszummentes kényelmet a
+          belváros szívében. Egyedi tervezésű, újépítésű otthonok.
+        </p>
+        <a href="#lakasok" class="nagygomb">Elérhető lakások</a>
+      </div>
+    </header>
+
+    <section id="koncepcio" class="koncepcio-resz">
+      <div class="koncepcio-kontener">
+        <div class="koncepcio-szoveg">
+          <h2>Újépítésű lakóház</h2>
+          <p>
+            A Konstantin 29. projekt nem csupán egy lakóépület, hanem egy
+            prémium életstílus. Kiemelt figyelmet fordítottunk a belső terek
+            ergonómiájára, az okos térkihasználásra és a természetes fény
+            maximalizálására.
+          </p>
+          <p>
+            Élvezze a privát belső udvar nyújtotta nyugalmat, miközben a
+            belváros lüktetése is csak egyetlen karnyújtásnyira marad.
+          </p>
+        </div>
+
+        <!-- A SLIDER MOST IDE KERÜLT A KÉP HELYÉRE -->
+        <div class="koncepcio-slider-tarolo">
+          <div class="slide">
             <button class="balra" onclick="plusSlides(-1)">&#10094;</button>
             <div class="kepgaleria">
-                <img src="k29_kepek/k29_utcakep_nemjo.png" alt="Látványterv utcakép">
-                <img src="k29_kepek/k29_udvarkep_nemjo.png" alt="Látványterv utcaekép">
-                <img src="k29_kepek/konstantin 29 latkep egybe kivulrol.webp" alt="Látványterv">
-                
+              <img
+                src="k29_kepek/k29_utcakep_nemjo.png"
+                alt="Látványterv utcakép"
+              />
+              <img
+                src="k29_kepek/k29_udvarkep_nemjo.png"
+                alt="Látványterv udvarkép"
+              />
+              <img
+                src="k29_kepek/konstantin 29 latkep egybe kivulrol.webp"
+                alt="Látványterv"
+              />
             </div>
             <button class="jobbra" onclick="plusSlides(1)">&#10095;</button>
+          </div>
         </div>
-    </section>
-    <section id="koncepcio" class="bemutatas-resz">
-        <h2>ujepitesu lakohaz</h2>
-        <p>lakohaz bemutatasarol valami szoveg</p>
-
+      </div>
     </section>
 
+    <section id="elhelyezkedes" class="elhelyezkedes-resz">
+      <div class="elhelyezkedes-kontener">
+        <!-- Bal oldal: Szöveg és távolságok -->
+        <div class="elhelyezkedes-szoveg">
+          <span class="alcim">Tökéletes lokáció</span>
+          <h2>Belvárosi kényelem, karnyújtásnyira a természettől</h2>
+          <p>
+            A Konstantin utca 29. Szolnok egyik legkiválóbb részén helyezkedik
+            el. Itt nem kell kompromisszumot kötnie: élvezheti a nyugodt
+            lakókörnyezetet, miközben a városközpont lüktetése és a Tisza-part
+            is csupán percekre van.
+          </p>
+          <ul class="tavolsagok">
+            <li><span>🚶 Belváros központja:</span> kb. 5 perc séta</li>
+            <li><span>🌊 Tisza-part / Sétány:</span> kb. 10 perc séta</li>
+            <li><span>🛒 Bevásárlás / Piac:</span> kb. 3 perc autóval</li>
+            <li><span>🚗 Főútvonalak:</span> Könnyen megközelíthető</li>
+          </ul>
+        </div>
+        <!-- Jobb oldal: Google Térkép -->
+        <div class="elhelyezkedes-terkep">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2724.97543714275!2d20.19069107673552!3d47.17781077115372!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x474146cfd1502f69%3A0xc3c544fa9c647c22!2sSzolnok%2C%20Konstantin%20u.%2029%2C%205000!5e0!3m2!1shu!2shu!4v1710000000000!5m2!1shu!2shu"
+            width="100%"
+            height="100%"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          >
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="lakasok" class="lakasok-resz">
+      <div class="lakasok-kontener">
+        <h2>Elérhető lakások</h2>
+        <p class="lakasok-leiras">
+          Találja meg az Ön számára tökéletes otthont! Válasszon az aktuálisan
+          elérhető lakásaink közül.
+        </p>
+
+        <!-- Képes Kártyás Elrendezés -->
+        <div class="lakasok-grid">
+          <!-- 1. Lakás kártya -->
+          <div class="lakas-kartya">
+            <div class="lakas-kep">
+              <!-- Ide tehetsz alaprajzot vagy belső látványtervet -->
+              <img src="k29_kepek/k29_udvarkep_nemjo.png" alt="L1 Lakás" />
+              <span class="lakas-statusz statusz-szabad">Érdeklődjön</span>
+            </div>
+            <div class="lakas-adatok">
+              <h3>L1 Lakás</h3>
+              <p class="lakas-szoba">Földszint • Nappali + 2 szoba</p>
+              <ul class="lakas-reszletek">
+                <li><strong>Alapterület:</strong> <span>65 m²</span></li>
+                <li><strong>Terasz / Kert:</strong> <span>12 m²</span></li>
+              </ul>
+              <a href="#kapcsolat" class="nagygomb lakas-gomb">Érdekel</a>
+            </div>
+          </div>
+
+          <!-- 2. Lakás kártya -->
+          <div class="lakas-kartya">
+            <div class="lakas-kep">
+              <img src="k29_kepek/k29_utcakep_nemjo.png" alt="L2 Lakás" />
+              <span class="lakas-statusz statusz-eladva">Eladva</span>
+            </div>
+            <div class="lakas-adatok">
+              <h3>L2 Lakás</h3>
+              <p class="lakas-szoba">Földszint • Nappali + 1 szoba</p>
+              <ul class="lakas-reszletek">
+                <li><strong>Alapterület:</strong> <span>45 m²</span></li>
+                <li><strong>Terasz / Kert:</strong> <span>5 m²</span></li>
+              </ul>
+              <button
+                class="nagygomb lakas-gomb"
+                disabled
+                style="background-color: #a09a95; cursor: not-allowed"
+              >
+                Nem elérhető
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Lakás kártya -->
+          <div class="lakas-kartya">
+            <div class="lakas-kep">
+              <img
+                src="k29_kepek/konstantin 29 latkep egybe kivulrol.webp"
+                alt="L3 Lakás"
+              />
+              <span class="lakas-statusz statusz-szabad">Érdeklődjön</span>
+            </div>
+            <div class="lakas-adatok">
+              <h3>L3 Lakás</h3>
+              <p class="lakas-szoba">1. Emelet • Nappali + 3 szoba</p>
+              <ul class="lakas-reszletek">
+                <li><strong>Alapterület:</strong> <span>82 m²</span></li>
+                <li><strong>Erkély:</strong> <span>8 m²</span></li>
+              </ul>
+              <a href="#kapcsolat" class="nagygomb lakas-gomb">Érdekel</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <section id="jellemzok" class="jellemzok-resz">
-        <h3>haz jellemzoi</h3>
+      <div class="jellemzok-kontener">
+        <h2>Prémium felszereltség</h2>
 
+        <div class="jellemzok-grid">
+          <!-- 1. Kártya -->
+          <div class="jellemzo-kartya">
+            <span class="jellemzo-ikon">🛡️</span>
+            <h3>Kiemelt Biztonság</h3>
+            <ul class="jellemzo-lista">
+              <li>Zárt, kamerával megfigyelt belső udvar</li>
+              <li>Videós kaputelefon rendszer minden lakásban</li>
+              <li>Távirányítós, szekcionált mélygarázs kapu</li>
+              <li>Biztonsági, több ponton záródó bejárati ajtók</li>
+            </ul>
+          </div>
+
+          <!-- 2. Kártya -->
+          <div class="jellemzo-kartya">
+            <span class="jellemzo-ikon">🏗️</span>
+            <h3>Prémium Kivitelezés</h3>
+            <ul class="jellemzo-lista">
+              <li>Kiemelkedő hang- és hőszigetelés (30-as tégla)</li>
+              <li>Háromrétegű, melegperemes nyílászárók</li>
+              <li>Választható magas kopásállóságú prémium burkolatok</li>
+              <li>Minőségi szaniterek és csaptelepek</li>
+            </ul>
+          </div>
+
+          <!-- 3. Kártya -->
+          <div class="jellemzo-kartya">
+            <span class="jellemzo-ikon">🌿</span>
+            <h3>Modern Gépészet</h3>
+            <ul class="jellemzo-lista">
+              <li>Környezetbarát hőszivattyús hűtés-fűtés</li>
+              <li>Energiatakarékos padlófűtés minden helyiségben</li>
+              <li>Egyedi hőmennyiségmérők lakásonként</li>
+              <li>Okosotthon (Smart Home) előkészítés</li>
+            </ul>
+          </div>
+
+          <!-- 4. Kártya -->
+          <div class="jellemzo-kartya">
+            <span class="jellemzo-ikon">🚗</span>
+            <h3>Kényelem és Életmód</h3>
+            <ul class="jellemzo-lista">
+              <li>Biztonságos mélygarázs az épület alatt</li>
+              <li>Elektromos autótöltési lehetőség előkészítve</li>
+              <li>Tágas, üvegkorlátos erkélyek és teraszok</li>
+              <li>Csendes belső udvar, parkosított környezet</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="lakasok" class="kereso-szekcio">
-        <h2> talalja meg uj otthonat</h2>
-        <div class="szurosav">
+    <!-- LÁTVÁNYOS MOZI GALÉRIA (Kattintható nagyítóval) -->
+    <section id="galeria" class="mozi-galeria-resz">
+      <div class="mozi-fejlec">
+        <h2>Látványtervek</h2>
+        <p>Kompromisszumok nélküli elegancia minden négyzetméteren.</p>
+      </div>
 
+      <div class="mozi-racs">
+        <!-- Hatalmas, teljes szélességű főkép -->
+        <div class="mozi-elem fokep" onclick="megnyitLightbox(0)">
+          <img
+            src="k29_kepek/konstantin 29 latkep egybe kivulrol.webp"
+            alt="Fő látványterv"
+          />
+          <div class="mozi-felirat"><h3>Utcai látványterv</h3></div>
         </div>
-        <div class="lakaslista">
 
+        <!-- Kisebb, de még mindig brutálisan nagy képek alatta -->
+        <div class="mozi-elem" onclick="megnyitLightbox(1)">
+          <img src="k29_kepek/k29_utcakep_nemjo.png" alt="Utcakép" />
+          <div class="mozi-felirat"><h3>Utcakép</h3></div>
         </div>
+
+        <div class="mozi-elem" onclick="megnyitLightbox(2)">
+          <img src="k29_kepek/k29_udvarkep_nemjo.png" alt="Udvar" />
+          <div class="mozi-felirat"><h3>Belső udvar</h3></div>
+        </div>
+      </div>
     </section>
-    <section id="referencia" class="referencia-szekcio">
-        <h2> referenciaink</h2>
-        <p>szamos tarsashazat epitettunk mar:</p>
 
+    <section id="referencia" class="kivitelezo-szekcio">
+      <div class="kivitelezo-kontener">
+        <span class="alcim">A megbízható háttér</span>
+        <h2>Károlyház Kft.</h2>
+        <p>
+          A Konstantin 29. projekt generálkivitelezője a Károlyház Kft.
+          Számunkra a minőség nem kompromisszum kérdése, hanem az alap, amire
+          építkezünk.
+        </p>
+        <p>
+          Több éves szakmai tapasztalattal, modern technológiák alkalmazásával
+          és a határidők pontos betartásával garantáljuk, hogy új otthona
+          generációkon át kiszolgálja majd. Győződjön meg róla saját szemével,
+          és tekintse meg korábbi, sikeresen átadott projektjeinket!
+        </p>
+        <a
+          href="https://lackoannus.github.io/karolyhaz-web/munkaink.html"
+          target="_blank"
+          class="nagygomb kivitelezo-gomb"
+          >Referenciáink megtekintése</a
+        >
+      </div>
     </section>
-    <footer id="kapcsolat" class="kpacsolat-szekcio">
-        <div class="kapcsolat-urlap">
-            <h2>erdeklodjon most</h2>
+    <!-- LIGHTBOX (Nagyítós galéria könyvtárral) -->
+    <div id="lightbox-tarolo" class="lightbox-rejtett">
+      <button class="lightbox-bezar" onclick="bezarLightbox()">&#10005;</button>
+
+      <div class="lightbox-tartalom">
+        <!-- Bal oldal: A kiválasztott nagy kép -->
+        <div class="lightbox-fokep-tarolo">
+          <img id="lightbox-fokep" src="" alt="" />
+          <h3 id="lightbox-cim"></h3>
         </div>
-        <div class="cegadatok">
-            <p>cegadatok</p>
+
+        <!-- Jobb oldal: A könyvtár a kis képekkel -->
+        <div class="lightbox-konyvtar" id="lightbox-konyvtar">
+          <!-- Ide a JavaScript generálja le a kis képeket -->
         </div>
+      </div>
+    </div>
+
+    <footer id="kapcsolat" class="kapcsolat-szekcio">
+      <div class="kapcsolat-kontener">
+        <div class="kapcsolat-info">
+          <span class="alcim">Kapcsolat</span>
+          <h2>Érdeklődjön most</h2>
+          <p>
+            Kérdése merült fel az építkezéssel, a lakásokkal vagy a műszaki
+            tartalommal kapcsolatban? Keresse értékesítő csapatunkat bizalommal!
+          </p>
+          <div class="info-elemek">
+            <div class="info-sor">
+              <strong>Telefon:</strong>
+              <a href="tel:+36300000000">+36 (30) 000-0000</a>
+            </div>
+            <div class="info-sor">
+              <strong>E-mail:</strong>
+              <a href="mailto:info@konstantin29.hu">info@konstantin29.hu</a>
+            </div>
+            <div class="info-sor">
+              <strong>Helyszín:</strong>
+              <span>Konstantin utca 29.</span>
+            </div>
+            <div class="info-sor">
+              <strong>Generálkivitelező:</strong>
+              <span>Károlyház Kft.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kapcsolat-urlap-tarolo">
+          <form
+            class="kapcsolat-urlap"
+            onsubmit="
+              event.preventDefault();
+              alert(
+                'Köszönjük érdeklődését! Hamarosan felvesszük Önnel a kapcsolatot.',
+              );
+            "
+          >
+            <div class="mezo-csoport">
+              <label for="nev">Név</label>
+              <input
+                type="text"
+                id="nev"
+                name="nev"
+                placeholder="Az Ön neve"
+                required
+              />
+            </div>
+            <div class="mezo-csoport">
+              <label for="email">E-mail cím</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="pelda@email.hu"
+                required
+              />
+            </div>
+            <div class="mezo-csoport">
+              <label for="telefon">Telefonszám</label>
+              <input
+                type="tel"
+                id="telefon"
+                name="telefon"
+                placeholder="+36 30 123 4567"
+              />
+            </div>
+            <div class="mezo-csoport">
+              <label for="lakas-valaszto">Kiválasztott lakás</label>
+              <select id="lakas-valaszto" name="lakas">
+                <option value="altalanos">Általános érdeklődés</option>
+                <option value="L1">L1 – Földszint (65 m²)</option>
+                <option value="L3">L3 – 1. Emelet (82 m²)</option>
+                <option value="garazs">Garázs / Parkolóhely</option>
+              </select>
+            </div>
+            <div class="mezo-csoport">
+              <label for="uzenet">Üzenet</label>
+              <textarea
+                id="uzenet"
+                name="uzenet"
+                rows="4"
+                placeholder="Írja le kérdéseit vagy egyedi igényeit..."
+              ></textarea>
+            </div>
+            <button type="submit" class="nagygomb kuldes-gomb">
+              Érdeklődés elküldése
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="lablec-also">
+        <p>
+          &copy; 2026 Konstantin 29. Minden jog fenntartva. | Generálkivitelező:
+          Károlyház Kft.
+        </p>
+      </div>
     </footer>
-</body>
+
+    <div id="suti-sav" class="suti-tarolo">
+      <div class="suti-tartalom">
+        <p>
+          Weboldalunk a lehető legjobb felhasználói élmény és a zavartalan
+          működés érdekében sütiket használ. Részletek az
+          <a
+            href="adatkezeles.html"
+            style="color: #b89778; text-decoration: underline"
+            >Adatkezelési és Süti Tájékoztatóban</a
+          >.
+        </p>
+        <button id="suti-elfogad" class="suti-gomb">Elfogadom</button>
+      </div>
+    </div>
+  </body>
 </html>
