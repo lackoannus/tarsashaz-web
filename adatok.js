@@ -1,5 +1,5 @@
 /*
-  KONSTANTIN 29. – AZ OLDAL ÖSSZES ADATA EGY HELYEN
+  KONSTANTIN 27. – AZ OLDAL ÖSSZES ADATA EGY HELYEN
   =================================================
   Ha valami változik (ár, eladott lakás, telefonszám), CSAK ezt a fájlt kell
   átírni. A lakáslista, az alaprajz-választó, a lakás adatlapja, az űrlap és
@@ -7,6 +7,11 @@
 
   Szabály: ahol nincs biztos adat, ott null marad. Az oldal ilyenkor egy
   látható „Ide kerül: …” helyőrzőt mutat, nem talál ki semmit.
+
+  MINTAADAT: { minta: "…" } alakban megadott érték kitalált, valószerű minta
+  (Lacko kérése, 2026-12-11). Az oldalon DŐLT betűvel jelenik meg, és alatta
+  jelzés, hogy később cserélendő. Ha megvan a valódi adat, írd be sima
+  szövegként (idézőjelben), a { minta: … } nélkül.
 
   Forrás: Profil Trust Kft. engedélyezési terve (E-1.1 – E-1.5, 2026. 10. 16.).
   A terv még NEM végleges: ha változik, a területeket és az alaprajzokat
@@ -18,33 +23,37 @@
 
 window.K29 = {
   projekt: {
-    nev: "Konstantin 29.",
-    cim: "5000 Szolnok, Konstantin utca 29.",
-    // Pl. "2027. II. negyedév" – ha még nincs: null
-    atadas: null,
+    nev: "Konstantin 27.",
+    cim: "5000 Szolnok, Konstantin utca 27.",
+    atadas: { minta: "2027. IV. negyedév" },
     lakasokSzama: 15,
     szintek: "Földszint + 4 szint (a felső kettő tetőtéri)",
     lift: "Van",
-    energiaosztaly: null,
-    futes: null,
+    energiaosztaly: { minta: "BB (közel nulla energiaigényű)" },
+    futes: { minta: "Hőszivattyú, padlófűtés" },
     // Gépkocsitárolók és beállók a földszinti terv szerint
     garazs: "8 zárt gépkocsitároló, 8 beálló (P1–P8)",
-    garazsAr: null,
+    garazsAr: { minta: "Zárt gépkocsitároló 6,5 M Ft, beálló 2,5 M Ft" },
     // A műszaki leírás PDF útvonala, pl. "dokumentumok/muszaki-leiras.pdf"
     muszakiLeirasPdf: null,
-    // Foglaló és fizetési ütemezés szövege, pl. "Foglaló: a vételár 10%-a"
-    foglalo: null,
-    fizetes: null,
-    afa: null, // pl. "5%"
+    foglalo: { minta: "A vételár 10%-a, a foglalási szerződés aláírásakor" },
+    fizetes: { minta: "Adásvételi szerződéskor 20%, szerkezetkész állapotban 30%, átadáskor 40%" },
+    afa: { minta: "5% (új lakás)" },
+  },
+
+  // A terv fejléce szerint (ellenőrizendő)
+  epitteto: {
+    nev: "Arany Lakóházépítő Kft.",
+    cim: "5000 Szolnok, Századok utca 6.",
   },
 
   ertekesito: {
-    nev: null, // pl. "Kiss Anna"
-    telefon: null, // megjelenő alak, pl. "+36 30 123 4567"
-    email: null, // pl. "ertekesites@konstantin29.hu"
-    elerhetoseg: null, // pl. "Hétköznap 9–17 óra között"
+    nev: { minta: "Kovács Anna" },
+    telefon: { minta: "+36 30 000 0000" }, // mintánál nincs hívható link
+    email: { minta: "ertekesites@pelda.hu" }, // mintánál az űrlap nem nyit levelet
+    elerhetoseg: { minta: "Hétköznap 9–17 óra" },
     foto: null, // pl. "kepek/ertekesito.webp"
-    bejaras: null, // pl. "Előre egyeztetett időpontban az építkezésen"
+    bejaras: { minta: "Előre egyeztetett időpontban, az építkezésen" },
   },
 
   kivitelezo: {
@@ -75,9 +84,11 @@ window.K29 = {
       kulter: [{ nev: "Loggia", terulet: 7.78 }, { nev: "Erkély", terulet: 12.02 }],
       tajolas: null,
       ar: null,
-      allapot: "szabad", // ELLENŐRIZENDŐ: most minden lakás szabadnak van jelölve
+      allapot: "foglalt",
       alaprajz: "kepek/alaprajz/lakas-11.webp",
       pdf: null,
+      // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
+      belsoKepek: [],
       alakzat: "M40 250 H650 V870 H40 Z",
     },
     {
@@ -89,9 +100,11 @@ window.K29 = {
       kulter: [],
       tajolas: null,
       ar: null,
-      allapot: "szabad", // ELLENŐRIZENDŐ: most minden lakás szabadnak van jelölve
+      allapot: "foglalt",
       alaprajz: "kepek/alaprajz/lakas-12.webp",
       pdf: null,
+      // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
+      belsoKepek: [],
       alakzat: "M650 430 H1010 V870 H650 Z",
     },
     {
@@ -103,9 +116,11 @@ window.K29 = {
       kulter: [{ nev: "Loggia", terulet: 11.8 }, { nev: "Erkély", terulet: 13.81 }],
       tajolas: null,
       ar: null,
-      allapot: "szabad", // ELLENŐRIZENDŐ: most minden lakás szabadnak van jelölve
+      allapot: "foglalt",
       alaprajz: "kepek/alaprajz/lakas-13.webp",
       pdf: null,
+      // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
+      belsoKepek: [],
       alakzat: "M1010 830 H1240 V1190 H1720 V1660 H860 V1210 H1010 Z",
     },
     {
@@ -117,9 +132,11 @@ window.K29 = {
       kulter: [],
       tajolas: null,
       ar: null,
-      allapot: "szabad", // ELLENŐRIZENDŐ: most minden lakás szabadnak van jelölve
+      allapot: "foglalt",
       alaprajz: "kepek/alaprajz/lakas-14.webp",
       pdf: null,
+      // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
+      belsoKepek: [],
       alakzat: "M1240 830 H1720 V1190 H1240 Z",
     },
     {
@@ -131,9 +148,11 @@ window.K29 = {
       kulter: [{ nev: "Erkély", terulet: 7.11 }],
       tajolas: null,
       ar: null,
-      allapot: "szabad", // ELLENŐRIZENDŐ: most minden lakás szabadnak van jelölve
+      allapot: "foglalt",
       alaprajz: "kepek/alaprajz/lakas-15.webp",
       pdf: null,
+      // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
+      belsoKepek: [],
       alakzat: "M1010 170 H1720 V830 H1400 V600 H1250 V280 H1010 Z",
     },
     {
@@ -145,9 +164,11 @@ window.K29 = {
       kulter: [{ nev: "Loggia", terulet: 7.78 }, { nev: "Loggia", terulet: 12.02 }],
       tajolas: null,
       ar: null,
-      allapot: "szabad", // ELLENŐRIZENDŐ: most minden lakás szabadnak van jelölve
+      allapot: "foglalt",
       alaprajz: "kepek/alaprajz/lakas-21.webp",
       pdf: null,
+      // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
+      belsoKepek: [],
       alakzat: "M40 250 H650 V870 H40 Z",
     },
     {
@@ -159,9 +180,11 @@ window.K29 = {
       kulter: [],
       tajolas: null,
       ar: null,
-      allapot: "szabad", // ELLENŐRIZENDŐ: most minden lakás szabadnak van jelölve
+      allapot: "foglalt",
       alaprajz: "kepek/alaprajz/lakas-22.webp",
       pdf: null,
+      // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
+      belsoKepek: [],
       alakzat: "M650 430 H1010 V870 H650 Z",
     },
     {
@@ -173,9 +196,11 @@ window.K29 = {
       kulter: [{ nev: "Loggia", terulet: 11.8 }, { nev: "Erkély", terulet: 13.81 }],
       tajolas: null,
       ar: null,
-      allapot: "szabad", // ELLENŐRIZENDŐ: most minden lakás szabadnak van jelölve
+      allapot: "foglalt",
       alaprajz: "kepek/alaprajz/lakas-23.webp",
       pdf: null,
+      // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
+      belsoKepek: [],
       alakzat: "M1010 830 H1240 V1190 H1720 V1660 H860 V1210 H1010 Z",
     },
     {
@@ -187,9 +212,11 @@ window.K29 = {
       kulter: [],
       tajolas: null,
       ar: null,
-      allapot: "szabad", // ELLENŐRIZENDŐ: most minden lakás szabadnak van jelölve
+      allapot: "foglalt",
       alaprajz: "kepek/alaprajz/lakas-24.webp",
       pdf: null,
+      // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
+      belsoKepek: [],
       alakzat: "M1240 830 H1720 V1190 H1240 Z",
     },
     {
@@ -201,9 +228,11 @@ window.K29 = {
       kulter: [{ nev: "Erkély", terulet: 7.11 }],
       tajolas: null,
       ar: null,
-      allapot: "szabad", // ELLENŐRIZENDŐ: most minden lakás szabadnak van jelölve
+      allapot: "foglalt",
       alaprajz: "kepek/alaprajz/lakas-25.webp",
       pdf: null,
+      // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
+      belsoKepek: [],
       alakzat: "M1010 170 H1720 V830 H1400 V600 H1250 V280 H1010 Z",
     },
     {
@@ -215,9 +244,11 @@ window.K29 = {
       kulter: [{ nev: "Terasz", terulet: 13.2 }],
       tajolas: null,
       ar: null,
-      allapot: "szabad", // ELLENŐRIZENDŐ: most minden lakás szabadnak van jelölve
+      allapot: "foglalt",
       alaprajz: "kepek/alaprajz/lakas-31.webp",
       pdf: null,
+      // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
+      belsoKepek: [],
       alakzat: "M40 330 H1010 V870 H40 Z",
     },
     {
@@ -229,9 +260,11 @@ window.K29 = {
       kulter: [{ nev: "Erkély", terulet: 12.5 }, { nev: "Erkély", terulet: 11.96 }],
       tajolas: null,
       ar: null,
-      allapot: "szabad", // ELLENŐRIZENDŐ: most minden lakás szabadnak van jelölve
+      allapot: "foglalt",
       alaprajz: "kepek/alaprajz/lakas-32.webp",
       pdf: null,
+      // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
+      belsoKepek: [],
       alakzat: "M1010 830 H1240 V1190 H1720 V1660 H860 V1210 H1010 Z",
     },
     {
@@ -243,9 +276,11 @@ window.K29 = {
       kulter: [{ nev: "Erkély", terulet: 11.54 }],
       tajolas: null,
       ar: null,
-      allapot: "szabad", // ELLENŐRIZENDŐ: most minden lakás szabadnak van jelölve
+      allapot: "foglalt",
       alaprajz: "kepek/alaprajz/lakas-33.webp",
       pdf: null,
+      // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
+      belsoKepek: [],
       alakzat: "M1240 830 H1720 V1190 H1240 Z",
     },
     {
@@ -257,9 +292,11 @@ window.K29 = {
       kulter: [{ nev: "Erkély", terulet: 7.11 }],
       tajolas: null,
       ar: null,
-      allapot: "szabad", // ELLENŐRIZENDŐ: most minden lakás szabadnak van jelölve
+      allapot: "foglalt",
       alaprajz: "kepek/alaprajz/lakas-34.webp",
       pdf: null,
+      // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
+      belsoKepek: [],
       alakzat: "M1010 170 H1720 V830 H1400 V600 H1250 V280 H1010 Z",
     },
     {
@@ -271,9 +308,11 @@ window.K29 = {
       kulter: [],
       tajolas: null,
       ar: null,
-      allapot: "szabad", // ELLENŐRIZENDŐ: most minden lakás szabadnak van jelölve
+      allapot: "foglalt",
       alaprajz: "kepek/alaprajz/lakas-41.webp",
       pdf: null,
+      // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
+      belsoKepek: [],
       alakzat: "M1080 830 H1580 V1610 H1080 Z",
     },
   ],
