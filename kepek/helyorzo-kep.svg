@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="24" height="24" fill="#e9e1d4"/>
+      <rect width="12" height="24" fill="#e4dbcc"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#p)"/>
+  <g fill="none" stroke="#a89a88" stroke-width="10" stroke-linejoin="round" transform="translate(320 220)">
+    <rect x="0" y="0" width="160" height="120" rx="12"/>
+    <circle cx="52" cy="40" r="14"/>
+    <path d="M10 110 L62 62 L96 92 L120 72 L152 104"/>
+  </g>
+</svg>

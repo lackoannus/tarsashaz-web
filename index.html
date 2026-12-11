@@ -20,9 +20,9 @@
     <link rel="preload" as="image" href="kepek/konstantin-29-utcai-nezet-800.webp"
       imagesrcset="kepek/konstantin-29-utcai-nezet-800.webp 800w, kepek/konstantin-29-utcai-nezet.webp 1600w"
       imagesizes="100vw" />
-    <link rel="stylesheet" href="style.css?v=4" />
-    <script src="adatok.js?v=4" defer></script>
-    <script src="script.js?v=4" defer></script>
+    <link rel="stylesheet" href="style.css?v=5" />
+    <script src="adatok.js?v=5" defer></script>
+    <script src="script.js?v=5" defer></script>
   </head>
   <body>
     <a class="ugras" href="#tartalom">Ugrás a tartalomhoz</a>
@@ -39,11 +39,11 @@
         </button>
         <nav id="fomenu" class="fomenu" aria-label="Fő menü">
           <a href="#hazrol">A házról</a>
-          <a href="#lakasok">Lakások és árak</a>
-          <a href="#finanszirozas">Finanszírozás</a>
-          <a href="#epites">Építés állása</a>
           <a href="#elhelyezkedes">Elhelyezkedés</a>
+          <a href="#lakasok">Lakások és árak</a>
+          <a href="#fizetes">Fizetés</a>
           <a href="#galeria">Galéria</a>
+          <a href="#epites">Építés állása</a>
           <a href="#kapcsolat" class="fomenu-kiemelt">Kapcsolat</a>
         </nav>
       </div>
@@ -80,43 +80,105 @@
 
       <!-- A HÁZRÓL -->
       <section id="hazrol" class="szakasz" aria-labelledby="hazrol-cim">
-        <div class="kontener ket-hasab">
-          <div>
-            <p class="felirat">A házról</p>
-            <h2 id="hazrol-cim">15 lakás, lifttel, zárt belső udvarral és parkolással</h2>
-            <p class="bevezeto">
-              A Konstantin 27. egy új építésű, 15 lakásos társasház Szolnokon.
-              Egyszobás lakástól a három hálószobás otthonig minden méret
-              megtalálható, a lakások többségéhez erkély vagy loggia tartozik.
-            </p>
-            <p>
-              A tervezésnél kiemelt figyelmet kapott a belső terek ergonómiája,
-              az okos térkihasználás és a természetes fény. A privát belső udvar
-              nyugalmat ad, a belváros pedig közel marad.
-            </p>
-            <p>
-              Az adatok az engedélyezési tervből származnak, amely még
-              változhat. Ahol még nincs adat, a helyén jelezzük, mi fog szerepelni.
-            </p>
+        <div class="kontener">
+          <div class="haz-bevezeto">
+            <div class="haz-szoveg">
+              <p class="felirat">A házról</p>
+              <h2 id="hazrol-cim">15 lakás, lifttel, zárt belső udvarral és parkolással</h2>
+              <p class="bevezeto">
+                A Konstantin 27. egy új építésű, 15 lakásos társasház Szolnokon.
+                Egyszobás lakástól a három hálószobás otthonig minden méret
+                megtalálható, a lakások többségéhez erkély vagy loggia tartozik.
+              </p>
+              <p>
+                A tervezésnél kiemelt figyelmet kapott a belső terek ergonómiája,
+                az okos térkihasználás és a természetes fény. A privát belső udvar
+                nyugalmat ad, a belváros pedig közel marad.
+              </p>
+            </div>
+            <figure class="haz-kep">
+              <img src="kepek/konstantin-29-legi-udvar-800.webp"
+                srcset="kepek/konstantin-29-legi-udvar-800.webp 800w, kepek/konstantin-29-legi-udvar.webp 1600w"
+                sizes="(min-width: 900px) 50vw, 100vw" width="800" height="451" loading="lazy"
+                alt="Légi látványterv: a ház a belső udvarral, a parkolóval és az erkélyekkel" />
+              <figcaption>A belső udvar és a parkoló. Látványterv.</figcaption>
+            </figure>
           </div>
-          <dl class="adat-racs" data-haz-adatok></dl>
+          <ul class="haz-szamok" data-haz-szamok></ul>
+          <dl class="haz-adatok" data-haz-adatok></dl>
+          <p class="megjegyzes">
+            Az adatok az engedélyezési tervből származnak, amely még változhat.
+            Ahol még nincs adat, a helyén jelezzük, mi fog szerepelni.
+          </p>
         </div>
       </section>
 
-      <!-- LAKÁSOK: ALAPRAJZ-VÁLASZTÓ + LISTA -->
-      <section id="lakasok" class="szakasz szakasz-halvany" aria-labelledby="lakasok-cim">
+      <!-- ELHELYEZKEDÉS -->
+      <section id="elhelyezkedes" class="szakasz szakasz-halvany" aria-labelledby="hely-cim">
+        <div class="kontener ket-hasab">
+          <div>
+            <p class="felirat">Elhelyezkedés</p>
+            <h2 id="hely-cim">Szolnok, Konstantin utca 27.</h2>
+            <p class="bevezeto">
+              Nyugodt lakókörnyezet, miközben a városközpont és a Tisza-part is
+              csak percekre van.
+            </p>
+            <p class="ellenorzendo-jelzes">Ellenőrizendő: a távolságokat le kell mérni.</p>
+            <ul class="tavolsagok">
+              <li><span>Belváros</span><span>kb. 5 perc séta</span></li>
+              <li><span>Tisza-part, sétány</span><span>kb. 10 perc séta</span></li>
+              <li><span>Bevásárlás, piac</span><span>kb. 3 perc autóval</span></li>
+              <li><span>Főútvonalak</span><span>könnyen megközelíthető</span></li>
+              <li><span>Iskola, óvoda</span><span class="helyorzo-szoveg">megadandó</span></li>
+              <li><span>Buszmegálló, vasútállomás</span><span class="helyorzo-szoveg">megadandó</span></li>
+            </ul>
+          </div>
+          <div class="terkep" data-terkep>
+            <div class="terkep-helyettesito">
+              <p><strong>Google Térkép</strong></p>
+              <p>
+                A térkép a Google szerveréről töltődik be, és sütit helyezhet el.
+                Csak az Ön kattintására töltjük be.
+              </p>
+              <button type="button" class="gomb gomb-kicsi" data-terkep-betolt>Térkép betöltése</button>
+              <p>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Szolnok%2C+Konstantin+u.+27" target="_blank" rel="noopener noreferrer"
+                  >Megnyitás a Google Térképen<span class="rejtett"> (új lapon nyílik meg)</span></a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAKÁSOK: KÁRTYÁK + ALAPRAJZ-VÁLASZTÓ -->
+      <section id="lakasok" class="szakasz" aria-labelledby="lakasok-cim">
         <div class="kontener">
           <div class="szakasz-fej">
             <p class="felirat">Lakások és árak</p>
-            <h2 id="lakasok-cim">Válasszon lakást az alaprajzon vagy a listából</h2>
+            <h2 id="lakasok-cim">Minden lakás árral, képpel és alaprajzzal</h2>
             <p class="bevezeto">
-              Kattintson egy lakásra az alaprajzon vagy a listában: megnyílik az
-              adatlapja árral, alaprajzzal és a teendőkkel.
+              Kattintson egy lakásra: megnyílik az adatlapja az alaprajzzal, a
+              belső képekkel és az árral.
             </p>
             <p class="osszesito" data-osszesito aria-live="polite"></p>
           </div>
 
-          <div class="valaszto">
+          <div class="lakas-szuro" role="group" aria-label="Lakások szűrése szint szerint" data-lakas-szuro></div>
+          <ul class="lakas-kartyak" data-lakas-lista>
+            <li>A lakáslista megjelenítéséhez JavaScript szükséges. Kérdés esetén keresse az értékesítőt.</li>
+          </ul>
+          <p class="megjegyzes" data-ar-megjegyzes>
+            Az árak bruttó árak. Az alapterület a hasznos alapterület. Az
+            alaprajzok és a területek az engedélyezési tervből származnak,
+            tájékoztató jellegűek; a szerződés része a végleges terv.
+          </p>
+
+          <div class="valaszto-blokk">
+            <div class="valaszto-fej">
+              <h3>Keresse meg a lakást az alaprajzon</h3>
+              <p>Válasszon szintet, majd kattintson egy lakásra az adatlapjáért.</p>
+            </div>
             <div class="valaszto-rajz">
               <div class="szint-fulek" role="tablist" aria-label="Szint kiválasztása" data-szint-fulek></div>
               <div class="szint-rajz" data-szint-rajz></div>
@@ -126,32 +188,6 @@
                 <li><span class="jel jel-foglalt"></span>Foglalt</li>
                 <li><span class="jel jel-eladva"></span>Eladva</li>
               </ul>
-            </div>
-
-            <div class="valaszto-lista">
-              <table class="lakas-tabla">
-                <caption class="rejtett">Lakások listája</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Lakás</th>
-                    <th scope="col">Szint</th>
-                    <th scope="col">Szobák</th>
-                    <th scope="col">Alapterület</th>
-                    <th scope="col">Erkély, loggia, terasz</th>
-                    <th scope="col">Ár</th>
-                    <th scope="col">Állapot</th>
-                  </tr>
-                </thead>
-                <tbody data-lakas-lista>
-                  <!-- A sorokat a script.js tölti ki az adatok.js alapján -->
-                  <tr><td colspan="7">A lakáslista megjelenítéséhez JavaScript szükséges. Kérdés esetén keresse az értékesítőt.</td></tr>
-                </tbody>
-              </table>
-              <p class="megjegyzes" data-ar-megjegyzes>
-                Az árak bruttó árak. Az alapterület a hasznos alapterület. Az
-                alaprajzok és a területek az engedélyezési tervből származnak,
-                tájékoztató jellegűek; a szerződés része a végleges terv.
-              </p>
             </div>
           </div>
 
@@ -164,38 +200,55 @@
         </div>
       </section>
 
-      <!-- FINANSZÍROZÁS -->
-      <section id="finanszirozas" class="szakasz" aria-labelledby="fin-cim">
+      <!-- FIZETÉS -->
+      <section id="fizetes" class="szakasz szakasz-halvany" aria-labelledby="fiz-cim">
+        <div class="kontener ket-hasab">
+          <div>
+            <p class="felirat">Fizetés</p>
+            <h2 id="fiz-cim">Foglalás és fizetési feltételek</h2>
+            <p class="bevezeto">Mennyi a foglaló, és mikor mennyit kell fizetni.</p>
+          </div>
+          <article class="kartya">
+            <dl class="adat-lista" data-fizetes></dl>
+          </article>
+        </div>
+      </section>
+
+      <!-- GALÉRIA -->
+      <section id="galeria" class="szakasz szakasz-sotet" aria-labelledby="galeria-cim">
         <div class="kontener">
           <div class="szakasz-fej">
-            <p class="felirat">Finanszírozás</p>
-            <h2 id="fin-cim">Wekerle Plusz hitel és fizetési feltételek</h2>
+            <p class="felirat">Galéria</p>
+            <h2 id="galeria-cim">Látványtervek</h2>
           </div>
-          <div class="ket-hasab ket-hasab-felso">
-            <article class="kartya">
-              <h3>Wekerle Plusz: fix 3% kamat új lakásra</h3>
-              <p>A lakás akkor lehet jogosult, ha:</p>
-              <ul class="pipa-lista">
-                <li>a vételár legfeljebb 100 millió Ft,</li>
-                <li>a négyzetméterár legfeljebb 1,5 millió Ft.</li>
-              </ul>
-              <p>
-                A listában a „Wekerle Plusz” címke ezt a két feltételt jelzi (a
-                hasznos alapterülettel számolva). Az igénylőre is vannak
-                feltételek (pl. 18–45 év, korábban nem volt többségi
-                lakástulajdona); ezeket és a végső döntést a bank vizsgálja.
-              </p>
-              <p class="forras">
-                Forrás:
-                <a href="https://bankmonitor.hu/wekerle-plusz-hitel/" target="_blank" rel="noopener noreferrer"
-                  >Bankmonitor – Wekerle Plusz feltételei<span class="rejtett"> (új lapon nyílik meg)</span></a
-                >
-              </p>
-            </article>
-            <article class="kartya">
-              <h3>Foglalás és fizetés</h3>
-              <dl class="adat-lista" data-fizetes></dl>
-            </article>
+          <div class="galeria-racs">
+            <button type="button" class="galeria-elem galeria-fo" data-galeria="0">
+              <img src="kepek/konstantin-29-utcai-nezet-800.webp"
+                srcset="kepek/konstantin-29-utcai-nezet-800.webp 800w, kepek/konstantin-29-utcai-nezet.webp 1600w"
+                sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="902" loading="lazy"
+                alt="A társasház látványterve az utcasarokról" />
+              <span class="galeria-felirat">Utcai nézet</span>
+            </button>
+            <button type="button" class="galeria-elem" data-galeria="1">
+              <img src="kepek/konstantin-29-legi-udvar-800.webp" width="800" height="451" loading="lazy"
+                alt="Légi látványterv a belső udvarról, a parkolóval és az erkélyekkel" />
+              <span class="galeria-felirat">Belső udvar és parkoló</span>
+            </button>
+            <button type="button" class="galeria-elem" data-galeria="2">
+              <img src="kepek/konstantin-29-legi-oldalrol-800.webp" width="800" height="451" loading="lazy"
+                alt="Légi látványterv a házról oldalról, a környező utcákkal" />
+              <span class="galeria-felirat">Oldalról, felülről</span>
+            </button>
+            <button type="button" class="galeria-elem" data-galeria="3">
+              <img src="kepek/konstantin-29-legi-elolrol-800.webp" width="800" height="451" loading="lazy"
+                alt="Légi látványterv a ház utcai homlokzatáról" />
+              <span class="galeria-felirat">Elölről, felülről</span>
+            </button>
+          </div>
+          <div class="kep-helyorzo-sor">
+            <figure class="kep-helyorzo"><img src="kepek/helyorzo-kep.svg" alt="" width="800" height="600" loading="lazy" /><figcaption>Ide kerül: belső látványterv: nappali</figcaption></figure>
+            <figure class="kep-helyorzo"><img src="kepek/helyorzo-kep.svg" alt="" width="800" height="600" loading="lazy" /><figcaption>Ide kerül: belső látványterv: konyha</figcaption></figure>
+            <figure class="kep-helyorzo"><img src="kepek/helyorzo-kep.svg" alt="" width="800" height="600" loading="lazy" /><figcaption>Ide kerül: belső látványterv: fürdőszoba</figcaption></figure>
           </div>
         </div>
       </section>
@@ -208,8 +261,10 @@
             <h2 id="epites-cim">Hol tart az építkezés, és mikor költözhet</h2>
           </div>
           <ol class="idovonal" data-epites></ol>
-          <div class="helyorzo helyorzo-kep">
-            Ide kerül: havi 3–5 friss fotó az építkezésről, dátummal.
+          <div class="kep-helyorzo-sor">
+            <figure class="kep-helyorzo"><img src="kepek/helyorzo-kep.svg" alt="" width="800" height="600" loading="lazy" /><figcaption>Ide kerül: fotó az építkezésről, dátummal</figcaption></figure>
+            <figure class="kep-helyorzo"><img src="kepek/helyorzo-kep.svg" alt="" width="800" height="600" loading="lazy" /><figcaption>Ide kerül: fotó az építkezésről, dátummal</figcaption></figure>
+            <figure class="kep-helyorzo"><img src="kepek/helyorzo-kep.svg" alt="" width="800" height="600" loading="lazy" /><figcaption>Ide kerül: fotó az építkezésről, dátummal</figcaption></figure>
           </div>
         </div>
       </section>
@@ -269,79 +324,6 @@
         </div>
       </section>
 
-      <!-- ELHELYEZKEDÉS -->
-      <section id="elhelyezkedes" class="szakasz" aria-labelledby="hely-cim">
-        <div class="kontener ket-hasab">
-          <div>
-            <p class="felirat">Elhelyezkedés</p>
-            <h2 id="hely-cim">Szolnok, Konstantin utca 27.</h2>
-            <p class="bevezeto">
-              Nyugodt lakókörnyezet, miközben a városközpont és a Tisza-part is
-              csak percekre van.
-            </p>
-            <p class="ellenorzendo-jelzes">Ellenőrizendő: a távolságokat le kell mérni.</p>
-            <ul class="tavolsagok">
-              <li><span>Belváros</span><span>kb. 5 perc séta</span></li>
-              <li><span>Tisza-part, sétány</span><span>kb. 10 perc séta</span></li>
-              <li><span>Bevásárlás, piac</span><span>kb. 3 perc autóval</span></li>
-              <li><span>Főútvonalak</span><span>könnyen megközelíthető</span></li>
-              <li><span>Iskola, óvoda</span><span class="helyorzo-szoveg">megadandó</span></li>
-              <li><span>Buszmegálló, vasútállomás</span><span class="helyorzo-szoveg">megadandó</span></li>
-            </ul>
-          </div>
-          <div class="terkep" data-terkep>
-            <div class="terkep-helyettesito">
-              <p><strong>Google Térkép</strong></p>
-              <p>
-                A térkép a Google szerveréről töltődik be, és sütit helyezhet el.
-                Csak az Ön kattintására töltjük be.
-              </p>
-              <button type="button" class="gomb gomb-kicsi" data-terkep-betolt>Térkép betöltése</button>
-              <p>
-                <a href="https://www.google.com/maps/search/?api=1&amp;query=Szolnok%2C+Konstantin+u.+27" target="_blank" rel="noopener noreferrer"
-                  >Megnyitás a Google Térképen<span class="rejtett"> (új lapon nyílik meg)</span></a
-                >
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- GALÉRIA -->
-      <section id="galeria" class="szakasz szakasz-sotet" aria-labelledby="galeria-cim">
-        <div class="kontener">
-          <div class="szakasz-fej">
-            <p class="felirat">Galéria</p>
-            <h2 id="galeria-cim">Látványtervek</h2>
-          </div>
-          <div class="galeria-racs">
-            <button type="button" class="galeria-elem galeria-fo" data-galeria="0">
-              <img src="kepek/konstantin-29-utcai-nezet-800.webp"
-                srcset="kepek/konstantin-29-utcai-nezet-800.webp 800w, kepek/konstantin-29-utcai-nezet.webp 1600w"
-                sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="902" loading="lazy"
-                alt="A társasház látványterve az utcasarokról" />
-              <span class="galeria-felirat">Utcai nézet</span>
-            </button>
-            <button type="button" class="galeria-elem" data-galeria="1">
-              <img src="kepek/konstantin-29-legi-udvar-800.webp" width="800" height="451" loading="lazy"
-                alt="Légi látványterv a belső udvarról, a parkolóval és az erkélyekkel" />
-              <span class="galeria-felirat">Belső udvar és parkoló</span>
-            </button>
-            <button type="button" class="galeria-elem" data-galeria="2">
-              <img src="kepek/konstantin-29-legi-oldalrol-800.webp" width="800" height="451" loading="lazy"
-                alt="Légi látványterv a házról oldalról, a környező utcákkal" />
-              <span class="galeria-felirat">Oldalról, felülről</span>
-            </button>
-            <button type="button" class="galeria-elem" data-galeria="3">
-              <img src="kepek/konstantin-29-legi-elolrol-800.webp" width="800" height="451" loading="lazy"
-                alt="Légi látványterv a ház utcai homlokzatáról" />
-              <span class="galeria-felirat">Elölről, felülről</span>
-            </button>
-          </div>
-          <div class="helyorzo helyorzo-sotet galeria-helyorzo">Ide kerül: belső látványterv (nappali, konyha, fürdő).</div>
-        </div>
-      </section>
-
       <!-- MÁSODIK HÁZ -->
       <section id="masodik-haz" class="szakasz szakasz-halvany" aria-labelledby="masodik-cim">
         <div class="kontener ket-hasab">
@@ -355,10 +337,7 @@
             <p>Ha érdekli, jelezze az űrlapon: amint biztos, értesítjük.</p>
             <a class="gomb gomb-sotet" href="#kapcsolat">Értesítést kérek</a>
           </div>
-          <div class="helyorzo">
-            Ide kerül: a Konstantin 29. látványterve, a lakások száma, a várható
-            kezdés és átadás, amint a terv végleges.
-          </div>
+          <figure class="kep-helyorzo"><img src="kepek/helyorzo-kep.svg" alt="" width="800" height="600" loading="lazy" /><figcaption>Ide kerül: a Konstantin 29. látványterve, ha a terv végleges</figcaption></figure>
         </div>
       </section>
 
@@ -381,10 +360,7 @@
               >A Károlyház munkái<span class="rejtett"> (új lapon nyílik meg)</span></a
             >
           </div>
-          <div class="helyorzo">
-            Ide kerül: 2–3 fotó a Károlyház korábban átadott épületeiről, és
-            igazolható adatok (pl. alapítás éve, átadott lakások száma).
-          </div>
+          <figure class="kep-helyorzo"><img src="kepek/helyorzo-kep.svg" alt="" width="800" height="600" loading="lazy" /><figcaption>Ide kerül: fotó a Károlyház egy korábban átadott épületéről</figcaption></figure>
         </div>
       </section>
 
