@@ -11,8 +11,6 @@
   if (!D) return;
 
   var ALLAPOT_NEV = { szabad: "Szabad", foglalt: "Foglalt", eladva: "Eladva" };
-  var WEKERLE_MAX_AR = 100000000;
-  var WEKERLE_MAX_M2_AR = 1500000;
 
   /* ---------- Segédfüggvények ---------- */
   function $(sel, gyoker) {
@@ -48,6 +46,12 @@
   function ertekVagyHelyorzo(ertek, helyorzo) {
     if (mintaE(ertek)) return mintaSzoveg(ertek.minta);
     return ertek ? document.createTextNode(ertek) : helyorzoSzoveg(helyorzo);
+  }
+  function kepHelyorzo(szoveg) {
+    return elem("figure", { class: "kep-helyorzo" }, [
+      elem("img", { src: "kepek/helyorzo-kep.svg", alt: "", width: "800", height: "600", loading: "lazy" }),
+      elem("figcaption", { text: "Ide kerül: " + szoveg }),
+    ]);
   }
   function mintaMegjegyzes() {
     return elem("p", { class: "minta-megjegyzes", text: "A dőlt betűs adatok mintaadatok, a végleges adatok később kerülnek a helyükre." });
@@ -96,11 +100,6 @@
       return l.id === id;
     })[0];
   }
-  // A lakás akkor lehet Wekerle Plusz-os, ha ismert az ára és belefér a két határba.
-  function wekerle(l) {
-    if (!l.ar || !l.terulet) return false;
-    return l.ar <= WEKERLE_MAX_AR && l.ar / l.terulet <= WEKERLE_MAX_M2_AR;
-  }
   function adatSor(cimke, ertekNode) {
     return elem("div", null, [elem("dt", { text: cimke }), elem("dd", null, [ertekNode])]);
   }
@@ -142,21 +141,34 @@
     tenyek.appendChild(adatSor("Átadás", ertekVagyHelyorzo(p.atadas)));
   }
 
+  var hazSzamok = $("[data-haz-szamok]");
+  if (hazSzamok) {
+    var teruletek = D.lakasok.map(function (l) { return l.terulet; });
+    var minT = Math.floor(Math.min.apply(null, teruletek));
+    var maxT = Math.ceil(Math.max.apply(null, teruletek));
+    [
+      [String(D.lakasok.length), "lakás"],
+      [minT + "–" + maxT, "m² lakóterület"],
+      ["4 + fsz.", "szint, lifttel"],
+      ["8 + 8", "garázs és beálló"],
+    ].forEach(function (sz) {
+      hazSzamok.appendChild(elem("li", null, [elem("strong", { text: sz[0] }), elem("span", { text: sz[1] })]));
+    });
+  }
+
   var hazAdatok = $("[data-haz-adatok]");
   if (hazAdatok) {
     [
-      ["Lakások száma", p.lakasokSzama ? p.lakasokSzama + " lakás" : null],
-      ["Szintek", p.szintek + (p.lift === "Van" ? ", lifttel" : "")],
-      ["Gépkocsi", p.garazs],
       ["Várható átadás", p.atadas],
       ["Energetikai osztály", p.energiaosztaly],
       ["Fűtés", p.futes],
+      ["Szintek", p.szintek],
       ["Építtető", D.epitteto ? D.epitteto.nev : null],
       ["Generálkivitelező", D.kivitelezo.nev],
     ].forEach(function (s) {
       hazAdatok.appendChild(adatSor(s[0], ertekVagyHelyorzo(s[1])));
     });
-    (hazAdatok.previousElementSibling || hazAdatok.parentNode).appendChild(mintaMegjegyzes());
+    hazAdatok.parentNode.insertBefore(mintaMegjegyzes(), hazAdatok.nextSibling);
   }
 
   /* ---------- Lakásválasztó: szint fülek + alaprajz ---------- */
@@ -266,8 +278,8 @@
     $$(".rajz-lakas", rajz).forEach(function (g) {
       g.classList.toggle("kiemelt", g.dataset.lakas === id);
     });
-    $$("tr[data-lakas]", lista).forEach(function (tr) {
-      tr.classList.toggle("kiemelt", tr.dataset.lakas === id);
+    $$("li[data-lakas]", lista).forEach(function (li) {
+      li.classList.toggle("kiemelt", li.dataset.lakas === id);
     });
   }
 
@@ -316,46 +328,68 @@
     });
   }
 
-  /* ---------- Lakáslista ---------- */
+  /* ---------- Lakáslista: kártyák képpel ---------- */
   if (lista) {
     lista.innerHTML = "";
     D.lakasok.forEach(function (l) {
-      var arCella = elem("td", { "data-cimke": "Ár" });
-      if (l.allapot === "eladva") arCella.appendChild(document.createTextNode("–"));
-      else if (l.ar) {
-        arCella.appendChild(elem("span", { class: "ar" }, [arElem(l, arSzoveg(l.ar))]));
-        if (wekerle(l)) {
-          arCella.appendChild(elem("br"));
-          arCella.appendChild(elem("span", { class: "cimke-wekerle", text: "Wekerle Plusz" }));
-        }
-      } else arCella.appendChild(arHelyorzo("Ide kerül: bruttó ár"));
-
-      var tr = elem("tr", { "data-lakas": l.id, class: l.allapot }, [
-        elem("td", { class: "cella-lakas" }, [
-          elem("button", { type: "button", class: "lakas-gomb", text: lakasNev(l), "aria-label": lakasNev(l) + " adatlapja" }),
-        ]),
-        elem("td", { "data-cimke": "Szint", text: szintNev(l.szint) }),
-        elem("td", { "data-cimke": "Szobák", text: l.szobak }),
-        elem("td", { "data-cimke": "Alapterület", text: m2(l.terulet) }),
-        elem("td", { "data-cimke": "Erkély, loggia, terasz", text: kulterOsszeg(l) }),
-        arCella,
-        elem("td", { "data-cimke": "Állapot" }, [
-          elem("span", { class: "statusz statusz-" + l.allapot, text: ALLAPOT_NEV[l.allapot] }),
-        ]),
+      var vanKep = l.belsoKepek && l.belsoKepek.length;
+      var kepDoboz = elem("span", { class: "lakas-kartya-kep" }, [
+        elem("img", { src: vanKep ? l.belsoKepek[0].src : "kepek/helyorzo-kep.svg", alt: "", width: "800", height: "600", loading: "lazy" }),
+        vanKep ? null : elem("span", { class: "kep-cimke", text: "Ide kerül: belső kép" }),
+        elem("span", { class: "statusz statusz-" + l.allapot, text: ALLAPOT_NEV[l.allapot] }),
       ]);
-      tr.addEventListener("mouseenter", function () {
-        if (aktivSzint !== l.szint) szintValtas(l.szint, l.id);
-        kiemel(l.id);
-      });
-      tr.addEventListener("click", function () {
+      var ar =
+        l.allapot === "eladva"
+          ? document.createTextNode("Eladva")
+          : l.ar
+          ? arElem(l, arSzoveg(l.ar))
+          : arHelyorzo("Ide kerül: bruttó ár");
+      var kulter = kulterOsszeg(l);
+      var gomb = elem(
+        "button",
+        { type: "button", class: "lakas-kartya-gomb", "aria-label": lakasNev(l) + " adatlapja: " + szintNev(l.szint) + ", " + l.szobak + ", " + m2(l.terulet) },
+        [
+          kepDoboz,
+          elem("span", { class: "lakas-kartya-test" }, [
+            elem("span", { class: "lakas-kartya-fej" }, [
+              elem("strong", { text: lakasNev(l) }),
+              elem("span", { text: szintNev(l.szint) }),
+            ]),
+            elem("span", { class: "lakas-kartya-szoba", text: l.szobak }),
+            elem("span", { class: "lakas-kartya-adatok" }, [
+              elem("span", { text: m2(l.terulet) }),
+              elem("span", { text: kulter === "–" ? "Erkély nélkül" : "Erkély, loggia: " + kulter }),
+            ]),
+            elem("span", { class: "lakas-kartya-lab" }, [
+              elem("span", { class: "lakas-kartya-ar" }, [ar]),
+              elem("span", { class: "lakas-kartya-tovabb", "aria-hidden": "true", text: "Részletek ›" }),
+            ]),
+          ]),
+        ]
+      );
+      gomb.addEventListener("click", function () {
         adatlapNyit(l.id);
       });
-      $(".lakas-gomb", tr).addEventListener("focus", function () {
-        if (aktivSzint !== l.szint) szintValtas(l.szint, l.id);
-        kiemel(l.id);
-      });
-      lista.appendChild(tr);
+      lista.appendChild(elem("li", { class: "lakas-kartya " + l.allapot, "data-lakas": l.id, "data-szint": l.szint }, [gomb]));
     });
+
+    // Szűrő szint szerint
+    var szuro = $("[data-lakas-szuro]");
+    if (szuro) {
+      var opciok = [{ id: "", nev: "Összes" }].concat(
+        D.szintek.filter(function (sz) { return sz.lakasos !== false; })
+      );
+      opciok.forEach(function (o, i) {
+        var g = elem("button", { type: "button", class: "szuro-gomb", "aria-pressed": String(i === 0), "data-szint": o.id, text: o.nev });
+        g.addEventListener("click", function () {
+          $$(".szuro-gomb", szuro).forEach(function (x) { x.setAttribute("aria-pressed", String(x === g)); });
+          $$("li[data-lakas]", lista).forEach(function (li) {
+            li.hidden = !!o.id && li.dataset.szint !== o.id;
+          });
+        });
+        szuro.appendChild(g);
+      });
+    }
   }
 
   var osszesito = $("[data-osszesito]");
@@ -409,8 +443,8 @@
       belso.appendChild(belsoRacs);
     } else {
       belso.appendChild(
-        elem("div", { class: "adatlap-belsokep-racs" }, ["Nappali és konyha", "Hálószoba", "Fürdőszoba"].map(function (h) {
-          return elem("div", { class: "helyorzo adatlap-belsokep-helyorzo", text: "Ide kerül: " + h.toLowerCase() + " (látványterv vagy fotó)" });
+        elem("div", { class: "adatlap-belsokep-racs" }, ["nappali és konyha", "hálószoba", "fürdőszoba"].map(function (h) {
+          return kepHelyorzo(h);
         }))
       );
     }
@@ -425,7 +459,6 @@
       adatSor("Erkély, loggia, terasz", document.createTextNode(kulterSzoveg(l))),
       adatSor("Tájolás", ertekVagyHelyorzo(l.tajolas)),
       adatSor("Négyzetméterár", l.ar ? arElem(l, Math.round(l.ar / l.terulet).toLocaleString("hu-HU") + " Ft/m²") : arHelyorzo("Ide kerül: az ár ÷ hasznos alapterület")),
-      adatSor("Wekerle Plusz", l.ar ? document.createTextNode(wekerle(l) ? "A két ingatlanfeltételnek megfelel" : "Nem fér bele a határokba") : helyorzoSzoveg("az ár után derül ki")),
     ]);
 
     var arBlokk =
@@ -516,7 +549,7 @@
   if (ertekesito) {
     var foto = e.foto
       ? elem("img", { src: e.foto, alt: e.nev || "Az értékesítő", class: "ertekesito-foto", width: "88", height: "88" })
-      : elem("div", { class: "ertekesito-foto-helyorzo", text: "Ide kerül: fotó" });
+      : elem("img", { src: "kepek/helyorzo-kep.svg", alt: "", title: "Ide kerül: az értékesítő fotója", class: "ertekesito-foto", width: "88", height: "88" });
     ertekesito.appendChild(
       elem("div", { class: "ertekesito-kartya" }, [
         foto,
