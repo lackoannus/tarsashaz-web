@@ -52,6 +52,10 @@
   function mintaMegjegyzes() {
     return elem("p", { class: "minta-megjegyzes", text: "A dőlt betűs adatok mintaadatok, a végleges adatok később kerülnek a helyükre." });
   }
+  // Ár szövegként; mintaárnál dőlt
+  function arElem(l, szoveg) {
+    return l.arMinta ? mintaSzoveg(szoveg) : document.createTextNode(szoveg);
+  }
   // Ár helyőrző: szögletes zárójelben, mi kerül oda
   function arHelyorzo(szoveg) {
     return helyorzoSzoveg("[" + (szoveg || "Ide kerül: a bruttó ár") + "]");
@@ -129,11 +133,12 @@
     })
     .filter(Boolean);
   var legkisebbAr = arak.length ? Math.min.apply(null, arak) : null;
+  var vanMintaAr = D.lakasok.some(function (l) { return l.arMinta; });
 
   var tenyek = $("[data-tenyek]");
   if (tenyek) {
     tenyek.appendChild(adatSor("Lakások", document.createTextNode(D.lakasok.length + " db")));
-    tenyek.appendChild(adatSor("Ár", legkisebbAr ? document.createTextNode(arSzoveg(legkisebbAr) + "-tól") : arHelyorzo("Ide kerül: a legkisebb ár")));
+    tenyek.appendChild(adatSor("Ár", legkisebbAr ? arElem({ arMinta: vanMintaAr }, arSzoveg(legkisebbAr) + "-tól") : arHelyorzo("Ide kerül: a legkisebb ár")));
     tenyek.appendChild(adatSor("Átadás", ertekVagyHelyorzo(p.atadas)));
   }
 
@@ -318,7 +323,7 @@
       var arCella = elem("td", { "data-cimke": "Ár" });
       if (l.allapot === "eladva") arCella.appendChild(document.createTextNode("–"));
       else if (l.ar) {
-        arCella.appendChild(elem("span", { class: "ar", text: arSzoveg(l.ar) }));
+        arCella.appendChild(elem("span", { class: "ar" }, [arElem(l, arSzoveg(l.ar))]));
         if (wekerle(l)) {
           arCella.appendChild(elem("br"));
           arCella.appendChild(elem("span", { class: "cimke-wekerle", text: "Wekerle Plusz" }));
@@ -419,7 +424,7 @@
       l.netto ? adatSor("Nettó alapterület (tetőtér)", document.createTextNode(m2(l.netto))) : null,
       adatSor("Erkély, loggia, terasz", document.createTextNode(kulterSzoveg(l))),
       adatSor("Tájolás", ertekVagyHelyorzo(l.tajolas)),
-      adatSor("Négyzetméterár", l.ar ? document.createTextNode(Math.round(l.ar / l.terulet).toLocaleString("hu-HU") + " Ft/m²") : arHelyorzo("Ide kerül: az ár ÷ hasznos alapterület")),
+      adatSor("Négyzetméterár", l.ar ? arElem(l, Math.round(l.ar / l.terulet).toLocaleString("hu-HU") + " Ft/m²") : arHelyorzo("Ide kerül: az ár ÷ hasznos alapterület")),
       adatSor("Wekerle Plusz", l.ar ? document.createTextNode(wekerle(l) ? "A két ingatlanfeltételnek megfelel" : "Nem fér bele a határokba") : helyorzoSzoveg("az ár után derül ki")),
     ]);
 
@@ -427,7 +432,7 @@
       l.allapot === "eladva"
         ? elem("p", { class: "adatlap-ar", text: "Eladva" })
         : l.ar
-        ? elem("p", { class: "adatlap-ar", text: arSzoveg(l.ar) })
+        ? elem("p", { class: "adatlap-ar" }, [arElem(l, arSzoveg(l.ar))])
         : elem("p", { class: "adatlap-ar" }, [arHelyorzo("Ide kerül: a lakás bruttó vételára forintban")]);
 
     var gombok = elem("div", { class: "gomb-sor" });
@@ -469,6 +474,12 @@
     fizetes.appendChild(adatSor("Fizetési ütemezés", ertekVagyHelyorzo(p.fizetes)));
     fizetes.appendChild(adatSor("Áfa", ertekVagyHelyorzo(p.afa)));
     fizetes.parentNode.appendChild(mintaMegjegyzes());
+  }
+
+  var arMegj = $("[data-ar-megjegyzes]");
+  if (arMegj && vanMintaAr) {
+    arMegj.appendChild(document.createTextNode(" "));
+    arMegj.appendChild(mintaSzoveg("A dőlt betűs árak mintaárak, a végleges árak később kerülnek a helyükre."));
   }
 
   var garazsAr = $("[data-garazs-ar]");

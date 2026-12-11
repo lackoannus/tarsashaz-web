@@ -19,6 +19,11 @@
 
   Állapot (allapot): "szabad", "foglalt" vagy "eladva".
   Ár (ar): forintban, egész számként, pl. 64900000. Ha még nincs: null.
+  arMinta: true = a szám kitalált mintaár (dőlten látszik). A valódi árnál
+  töröld az arMinta sort. A mintaárak számítása: hasznos m² × 1,05 M Ft
+  (2. emelet +2%, tetőtér −3%, 50 m² alatt +5%) + erkély/loggia/terasz
+  m² × 0,3 × 1,05 M Ft, 100 ezerre kerekítve. Alap: szolnoki új lakások
+  kb. 1 M Ft/m² (biztosdontes.hu, OTP Ingatlanpont, 2026. 01.).
 */
 
 window.K29 = {
@@ -83,8 +88,9 @@ window.K29 = {
       netto: null, // tetőtérben a nettó (ferde falakkal együtt), m²
       kulter: [{ nev: "Loggia", terulet: 7.78 }, { nev: "Erkély", terulet: 12.02 }],
       tajolas: null,
-      ar: null,
-      allapot: "foglalt",
+      ar: 76600000,
+      arMinta: true, // MINTAÁR: kitalált, cserélendő (dőlten jelenik meg)
+      allapot: "szabad",
       alaprajz: "kepek/alaprajz/lakas-11.webp",
       pdf: null,
       // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
@@ -99,8 +105,9 @@ window.K29 = {
       netto: null, // tetőtérben a nettó (ferde falakkal együtt), m²
       kulter: [],
       tajolas: null,
-      ar: null,
-      allapot: "foglalt",
+      ar: 41300000,
+      arMinta: true, // MINTAÁR: kitalált, cserélendő (dőlten jelenik meg)
+      allapot: "szabad",
       alaprajz: "kepek/alaprajz/lakas-12.webp",
       pdf: null,
       // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
@@ -115,8 +122,9 @@ window.K29 = {
       netto: null, // tetőtérben a nettó (ferde falakkal együtt), m²
       kulter: [{ nev: "Loggia", terulet: 11.8 }, { nev: "Erkély", terulet: 13.81 }],
       tajolas: null,
-      ar: null,
-      allapot: "foglalt",
+      ar: 89600000,
+      arMinta: true, // MINTAÁR: kitalált, cserélendő (dőlten jelenik meg)
+      allapot: "szabad",
       alaprajz: "kepek/alaprajz/lakas-13.webp",
       pdf: null,
       // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
@@ -131,8 +139,9 @@ window.K29 = {
       netto: null, // tetőtérben a nettó (ferde falakkal együtt), m²
       kulter: [],
       tajolas: null,
-      ar: null,
-      allapot: "foglalt",
+      ar: 51400000,
+      arMinta: true, // MINTAÁR: kitalált, cserélendő (dőlten jelenik meg)
+      allapot: "szabad",
       alaprajz: "kepek/alaprajz/lakas-14.webp",
       pdf: null,
       // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
@@ -147,8 +156,9 @@ window.K29 = {
       netto: null, // tetőtérben a nettó (ferde falakkal együtt), m²
       kulter: [{ nev: "Erkély", terulet: 7.11 }],
       tajolas: null,
-      ar: null,
-      allapot: "foglalt",
+      ar: 66900000,
+      arMinta: true, // MINTAÁR: kitalált, cserélendő (dőlten jelenik meg)
+      allapot: "szabad",
       alaprajz: "kepek/alaprajz/lakas-15.webp",
       pdf: null,
       // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
@@ -163,8 +173,9 @@ window.K29 = {
       netto: null, // tetőtérben a nettó (ferde falakkal együtt), m²
       kulter: [{ nev: "Loggia", terulet: 7.78 }, { nev: "Loggia", terulet: 12.02 }],
       tajolas: null,
-      ar: null,
-      allapot: "foglalt",
+      ar: 78000000,
+      arMinta: true, // MINTAÁR: kitalált, cserélendő (dőlten jelenik meg)
+      allapot: "szabad",
       alaprajz: "kepek/alaprajz/lakas-21.webp",
       pdf: null,
       // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
@@ -179,8 +190,9 @@ window.K29 = {
       netto: null, // tetőtérben a nettó (ferde falakkal együtt), m²
       kulter: [],
       tajolas: null,
-      ar: null,
-      allapot: "foglalt",
+      ar: 42100000,
+      arMinta: true, // MINTAÁR: kitalált, cserélendő (dőlten jelenik meg)
+      allapot: "szabad",
       alaprajz: "kepek/alaprajz/lakas-22.webp",
       pdf: null,
       // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
@@ -195,8 +207,9 @@ window.K29 = {
       netto: null, // tetőtérben a nettó (ferde falakkal együtt), m²
       kulter: [{ nev: "Loggia", terulet: 11.8 }, { nev: "Erkély", terulet: 13.81 }],
       tajolas: null,
-      ar: null,
-      allapot: "foglalt",
+      ar: 91200000,
+      arMinta: true, // MINTAÁR: kitalált, cserélendő (dőlten jelenik meg)
+      allapot: "szabad",
       alaprajz: "kepek/alaprajz/lakas-23.webp",
       pdf: null,
       // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
@@ -211,8 +224,9 @@ window.K29 = {
       netto: null, // tetőtérben a nettó (ferde falakkal együtt), m²
       kulter: [],
       tajolas: null,
-      ar: null,
-      allapot: "foglalt",
+      ar: 52500000,
+      arMinta: true, // MINTAÁR: kitalált, cserélendő (dőlten jelenik meg)
+      allapot: "szabad",
       alaprajz: "kepek/alaprajz/lakas-24.webp",
       pdf: null,
       // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
@@ -227,8 +241,9 @@ window.K29 = {
       netto: null, // tetőtérben a nettó (ferde falakkal együtt), m²
       kulter: [{ nev: "Erkély", terulet: 7.11 }],
       tajolas: null,
-      ar: null,
-      allapot: "foglalt",
+      ar: 68100000,
+      arMinta: true, // MINTAÁR: kitalált, cserélendő (dőlten jelenik meg)
+      allapot: "szabad",
       alaprajz: "kepek/alaprajz/lakas-25.webp",
       pdf: null,
       // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
@@ -243,8 +258,9 @@ window.K29 = {
       netto: 104.25, // tetőtérben a nettó (ferde falakkal együtt), m²
       kulter: [{ nev: "Terasz", terulet: 13.2 }],
       tajolas: null,
-      ar: null,
-      allapot: "foglalt",
+      ar: 93600000,
+      arMinta: true, // MINTAÁR: kitalált, cserélendő (dőlten jelenik meg)
+      allapot: "szabad",
       alaprajz: "kepek/alaprajz/lakas-31.webp",
       pdf: null,
       // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
@@ -259,8 +275,9 @@ window.K29 = {
       netto: null, // tetőtérben a nettó (ferde falakkal együtt), m²
       kulter: [{ nev: "Erkély", terulet: 12.5 }, { nev: "Erkély", terulet: 11.96 }],
       tajolas: null,
-      ar: null,
-      allapot: "foglalt",
+      ar: 86800000,
+      arMinta: true, // MINTAÁR: kitalált, cserélendő (dőlten jelenik meg)
+      allapot: "szabad",
       alaprajz: "kepek/alaprajz/lakas-32.webp",
       pdf: null,
       // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
@@ -275,8 +292,9 @@ window.K29 = {
       netto: null, // tetőtérben a nettó (ferde falakkal együtt), m²
       kulter: [{ nev: "Erkély", terulet: 11.54 }],
       tajolas: null,
-      ar: null,
-      allapot: "foglalt",
+      ar: 41800000,
+      arMinta: true, // MINTAÁR: kitalált, cserélendő (dőlten jelenik meg)
+      allapot: "szabad",
       alaprajz: "kepek/alaprajz/lakas-33.webp",
       pdf: null,
       // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
@@ -291,8 +309,9 @@ window.K29 = {
       netto: null, // tetőtérben a nettó (ferde falakkal együtt), m²
       kulter: [{ nev: "Erkély", terulet: 7.11 }],
       tajolas: null,
-      ar: null,
-      allapot: "foglalt",
+      ar: 65000000,
+      arMinta: true, // MINTAÁR: kitalált, cserélendő (dőlten jelenik meg)
+      allapot: "szabad",
       alaprajz: "kepek/alaprajz/lakas-34.webp",
       pdf: null,
       // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
@@ -307,8 +326,9 @@ window.K29 = {
       netto: 84.82, // tetőtérben a nettó (ferde falakkal együtt), m²
       kulter: [],
       tajolas: null,
-      ar: null,
-      allapot: "foglalt",
+      ar: 71000000,
+      arMinta: true, // MINTAÁR: kitalált, cserélendő (dőlten jelenik meg)
+      allapot: "szabad",
       alaprajz: "kepek/alaprajz/lakas-41.webp",
       pdf: null,
       // Belső képek, pl. [{ src: "kepek/lakas-11-nappali.webp", cim: "Nappali" }]
