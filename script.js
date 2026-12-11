@@ -38,8 +38,23 @@
   function helyorzoSzoveg(szoveg) {
     return elem("span", { class: "helyorzo-szoveg", text: szoveg || "megadandó" });
   }
+  // Mintaadat: { minta: "…" } – kitalált, valószerű érték, dőlt betűvel
+  function mintaE(v) {
+    return !!(v && typeof v === "object" && v.minta);
+  }
+  function mintaSzoveg(szoveg) {
+    return elem("em", { class: "minta-adat", title: "Mintaadat, később cserélendő", text: szoveg });
+  }
   function ertekVagyHelyorzo(ertek, helyorzo) {
+    if (mintaE(ertek)) return mintaSzoveg(ertek.minta);
     return ertek ? document.createTextNode(ertek) : helyorzoSzoveg(helyorzo);
+  }
+  function mintaMegjegyzes() {
+    return elem("p", { class: "minta-megjegyzes", text: "A dőlt betűs adatok mintaadatok, a végleges adatok később kerülnek a helyükre." });
+  }
+  // Ár helyőrző: szögletes zárójelben, mi kerül oda
+  function arHelyorzo(szoveg) {
+    return helyorzoSzoveg("[" + (szoveg || "Ide kerül: a bruttó ár") + "]");
   }
   function arSzoveg(ar) {
     var millio = ar / 1000000;
@@ -107,7 +122,8 @@
   var szabadok = D.lakasok.filter(function (l) {
     return l.allapot === "szabad";
   });
-  var arak = szabadok
+  var arak = D.lakasok
+    .filter(function (l) { return l.allapot !== "eladva"; })
     .map(function (l) {
       return l.ar;
     })
@@ -117,7 +133,7 @@
   var tenyek = $("[data-tenyek]");
   if (tenyek) {
     tenyek.appendChild(adatSor("Lakások", document.createTextNode(D.lakasok.length + " db")));
-    tenyek.appendChild(adatSor("Ár", legkisebbAr ? document.createTextNode(arSzoveg(legkisebbAr) + "-tól") : helyorzoSzoveg("megadandó")));
+    tenyek.appendChild(adatSor("Ár", legkisebbAr ? document.createTextNode(arSzoveg(legkisebbAr) + "-tól") : arHelyorzo("Ide kerül: a legkisebb ár")));
     tenyek.appendChild(adatSor("Átadás", ertekVagyHelyorzo(p.atadas)));
   }
 
@@ -125,16 +141,17 @@
   if (hazAdatok) {
     [
       ["Lakások száma", p.lakasokSzama ? p.lakasokSzama + " lakás" : null],
-      ["Szintek", p.szintek],
-      ["Lift", p.lift],
+      ["Szintek", p.szintek + (p.lift === "Van" ? ", lifttel" : "")],
       ["Gépkocsi", p.garazs],
       ["Várható átadás", p.atadas],
       ["Energetikai osztály", p.energiaosztaly],
       ["Fűtés", p.futes],
+      ["Építtető", D.epitteto ? D.epitteto.nev : null],
       ["Generálkivitelező", D.kivitelezo.nev],
     ].forEach(function (s) {
       hazAdatok.appendChild(adatSor(s[0], ertekVagyHelyorzo(s[1])));
     });
+    (hazAdatok.previousElementSibling || hazAdatok.parentNode).appendChild(mintaMegjegyzes());
   }
 
   /* ---------- Lakásválasztó: szint fülek + alaprajz ---------- */
@@ -252,11 +269,11 @@
   if (fulek && rajz) {
     D.szintek.forEach(function (s) {
       var db = D.lakasok.filter(function (l) {
-        return l.szint === s.id && l.allapot === "szabad";
+        return l.szint === s.id;
       }).length;
       var ful = elem("button", { type: "button", class: "szint-ful", role: "tab", "data-szint": s.id }, [
         s.nev + " ",
-        elem("span", { class: "szint-ful-szam", text: s.lakasos === false ? "(parkolás)" : "(" + db + " szabad)" }),
+        elem("span", { class: "szint-ful-szam", text: s.lakasos === false ? "(parkolás)" : "(" + db + " lakás)" }),
       ]);
       ful.addEventListener("click", function () {
         szintValtas(s.id);
@@ -306,7 +323,7 @@
           arCella.appendChild(elem("br"));
           arCella.appendChild(elem("span", { class: "cimke-wekerle", text: "Wekerle Plusz" }));
         }
-      } else arCella.appendChild(helyorzoSzoveg("megadandó"));
+      } else arCella.appendChild(arHelyorzo("Ide kerül: bruttó ár"));
 
       var tr = elem("tr", { "data-lakas": l.id, class: l.allapot }, [
         elem("td", { class: "cella-lakas" }, [
@@ -341,7 +358,7 @@
     var foglalt = D.lakasok.filter(function (l) { return l.allapot === "foglalt"; }).length;
     var eladva = D.lakasok.filter(function (l) { return l.allapot === "eladva"; }).length;
     osszesito.textContent =
-      D.lakasok.length + " lakás · " + szabadok.length + " szabad · " + foglalt + " foglalt · " + eladva + " eladva (az állapot még ellenőrizendő)";
+      D.lakasok.length + " lakás · " + szabadok.length + " szabad · " + foglalt + " foglalt · " + eladva + " eladva";
   }
 
   /* ---------- Lakás adatlap ---------- */
@@ -372,7 +389,28 @@
       szintRajz(l.szint, l.id, false),
     ]);
 
-    var bal = elem("div", null, [alaprajz, hely]);
+    // Belső képek: amíg nincs valódi kép, helyőrző (nem teszünk ki idegen fotót)
+    var belso = elem("div", { class: "adatlap-belsokep" }, [elem("p", { class: "adatlap-belsokep-cim", text: "Belső képek" })]);
+    if (l.belsoKepek && l.belsoKepek.length) {
+      var belsoRacs = elem("div", { class: "adatlap-belsokep-racs" });
+      l.belsoKepek.forEach(function (k) {
+        belsoRacs.appendChild(
+          elem("figure", null, [
+            elem("img", { src: k.src, alt: lakasNev(l) + ": " + (k.cim || "belső kép"), loading: "lazy" }),
+            k.cim ? elem("figcaption", { text: k.cim }) : null,
+          ])
+        );
+      });
+      belso.appendChild(belsoRacs);
+    } else {
+      belso.appendChild(
+        elem("div", { class: "adatlap-belsokep-racs" }, ["Nappali és konyha", "Hálószoba", "Fürdőszoba"].map(function (h) {
+          return elem("div", { class: "helyorzo adatlap-belsokep-helyorzo", text: "Ide kerül: " + h.toLowerCase() + " (látványterv vagy fotó)" });
+        }))
+      );
+    }
+
+    var bal = elem("div", null, [alaprajz, belso, hely]);
 
     var adatok = elem("dl", { class: "adat-lista" }, [
       adatSor("Szint", document.createTextNode(szintNev(l.szint))),
@@ -381,7 +419,7 @@
       l.netto ? adatSor("Nettó alapterület (tetőtér)", document.createTextNode(m2(l.netto))) : null,
       adatSor("Erkély, loggia, terasz", document.createTextNode(kulterSzoveg(l))),
       adatSor("Tájolás", ertekVagyHelyorzo(l.tajolas)),
-      adatSor("Négyzetméterár", l.ar ? document.createTextNode(Math.round(l.ar / l.terulet).toLocaleString("hu-HU") + " Ft/m²") : helyorzoSzoveg()),
+      adatSor("Négyzetméterár", l.ar ? document.createTextNode(Math.round(l.ar / l.terulet).toLocaleString("hu-HU") + " Ft/m²") : arHelyorzo("Ide kerül: az ár ÷ hasznos alapterület")),
       adatSor("Wekerle Plusz", l.ar ? document.createTextNode(wekerle(l) ? "A két ingatlanfeltételnek megfelel" : "Nem fér bele a határokba") : helyorzoSzoveg("az ár után derül ki")),
     ]);
 
@@ -390,7 +428,7 @@
         ? elem("p", { class: "adatlap-ar", text: "Eladva" })
         : l.ar
         ? elem("p", { class: "adatlap-ar", text: arSzoveg(l.ar) })
-        : elem("p", { class: "helyorzo", text: "Ide kerül: a lakás bruttó ára." });
+        : elem("p", { class: "adatlap-ar" }, [arHelyorzo("Ide kerül: a lakás bruttó vételára forintban")]);
 
     var gombok = elem("div", { class: "gomb-sor" });
     if (l.allapot !== "eladva") {
@@ -430,6 +468,14 @@
     fizetes.appendChild(adatSor("Foglaló", ertekVagyHelyorzo(p.foglalo)));
     fizetes.appendChild(adatSor("Fizetési ütemezés", ertekVagyHelyorzo(p.fizetes)));
     fizetes.appendChild(adatSor("Áfa", ertekVagyHelyorzo(p.afa)));
+    fizetes.parentNode.appendChild(mintaMegjegyzes());
+  }
+
+  var garazsAr = $("[data-garazs-ar]");
+  if (garazsAr) {
+    garazsAr.appendChild(document.createTextNode("Ár: "));
+    garazsAr.appendChild(ertekVagyHelyorzo(p.garazsAr, "[Ide kerül: a gépkocsitároló és a beálló ára]"));
+    if (mintaE(p.garazsAr)) garazsAr.parentNode.insertBefore(mintaMegjegyzes(), garazsAr.nextSibling);
   }
 
   var epites = $("[data-epites]");
@@ -464,13 +510,18 @@
       elem("div", { class: "ertekesito-kartya" }, [
         foto,
         elem("div", null, [
-          e.nev ? elem("p", { class: "ertekesito-nev", text: e.nev }) : helyorzoSzoveg("Ide kerül: az értékesítő neve"),
+          e.nev
+            ? mintaE(e.nev)
+              ? elem("p", { class: "ertekesito-nev" }, [mintaSzoveg(e.nev.minta)])
+              : elem("p", { class: "ertekesito-nev", text: e.nev })
+            : helyorzoSzoveg("Ide kerül: az értékesítő neve"),
           elem("p", { text: "Értékesítés" }),
         ]),
       ])
     );
-    var telLink = e.telefon ? elem("a", { href: "tel:" + e.telefon.replace(/[^\d+]/g, ""), text: e.telefon }) : helyorzoSzoveg();
-    var mailLink = e.email ? elem("a", { href: "mailto:" + e.email, text: e.email }) : helyorzoSzoveg();
+    // Mintaadatnál nincs hívható / levelező link
+    var telLink = mintaE(e.telefon) || !e.telefon ? ertekVagyHelyorzo(e.telefon) : elem("a", { href: "tel:" + e.telefon.replace(/[^\d+]/g, ""), text: e.telefon });
+    var mailLink = mintaE(e.email) || !e.email ? ertekVagyHelyorzo(e.email) : elem("a", { href: "mailto:" + e.email, text: e.email });
     ertekesito.appendChild(
       elem("dl", null, [
         adatSor("Telefon", telLink),
@@ -480,8 +531,9 @@
         adatSor("Helyszín", document.createTextNode(p.cim)),
       ])
     );
+    ertekesito.appendChild(mintaMegjegyzes());
     // Mobil sáv: ha van telefonszám, az első gomb „Hívás” lesz
-    if (e.telefon) {
+    if (e.telefon && !mintaE(e.telefon)) {
       var savElso = $("[data-mobil-sav] a");
       if (savElso) {
         savElso.textContent = "Hívás";
@@ -499,6 +551,7 @@
         valaszto.appendChild(elem("option", { value: lakasNev(l), text: lakasNev(l) + " – " + szintNev(l.szint) + ", " + l.szobak + ", " + m2(l.terulet) }));
       });
     valaszto.appendChild(elem("option", { value: "Garázs / beálló / tároló", text: "Garázs / beálló / tároló" }));
+    valaszto.appendChild(elem("option", { value: "Konstantin 29. (értesítés, ha biztos)", text: "Konstantin 29. – értesítést kérek" }));
   }
   var urlap = $("[data-urlap]");
   var urlapHiba = $("[data-urlap-hiba]");
@@ -515,9 +568,9 @@
         if (elso) elso.focus();
         return;
       }
-      if (!e.email) {
+      if (!e.email || mintaE(e.email)) {
         urlapHiba.textContent =
-          "Helyőrző: az értékesítő e-mail címe még nincs megadva, ezért az üzenet most nem küldhető el.";
+          "Helyőrző: az értékesítő valódi e-mail címe még nincs megadva, ezért az üzenet most nem küldhető el.";
         return;
       }
       var f = urlap.elements;
@@ -530,7 +583,7 @@
         (f.uzenet.value || "");
       window.location.href =
         "mailto:" + e.email +
-        "?subject=" + encodeURIComponent("Érdeklődés – Konstantin 29., " + f.lakas.value) +
+        "?subject=" + encodeURIComponent("Érdeklődés – Konstantin 27., " + f.lakas.value) +
         "&body=" + encodeURIComponent(torzs);
     });
   }

@@ -1579,3 +1579,44 @@ body.jogi-oldal {
     margin-inline: auto;
   }
 }
+
+/* Mintaadat: kitalált, valószerű érték, később cserélendő */
+.minta-adat {
+  font-style: italic;
+}
+.minta-megjegyzes {
+  margin-top: var(--kozt-kicsi);
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--szin-szoveg-halvany);
+}
+
+/* Lakás adatlap: belső képek */
+.adatlap-belsokep {
+  margin-top: 1.25rem;
+}
+.adatlap-belsokep-cim {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.adatlap-belsokep-racs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.5rem;
+}
+.adatlap-belsokep-racs img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.adatlap-belsokep-helyorzo {
+  min-height: 96px;
+  font-size: 0.85rem;
+}
+.adatlap-ar .helyorzo-szoveg {
+  font-size: 1.1rem;
+}
+.szakasz-sotet .minta-megjegyzes {
+  color: var(--szin-szoveg-sotet-halvany);
+}
