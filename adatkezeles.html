@@ -3,79 +3,90 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Adatkezelési és Süti Tájékoztató | Konstantin 29</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>Adatkezelési és süti tájékoztató – Konstantin 27.</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css?v=2" />
   </head>
-  <body>
-    <!-- Egyszerűsített menü a visszatéréshez -->
-    <nav class="fomenu">
-      <a href="index.html">Vissza a főoldalra</a>
-    </nav>
-
-    <section class="jogi-resz">
-      <div class="jogi-kontener">
-        <h1>Adatkezelési és Süti Tájékoztató</h1>
-        <p class="frissitve">Utolsó frissítés: 2026. szeptember</p>
-
-        <h2>1. Adatkezelő megnevezése</h2>
-        <p>
-          A weboldal üzemeltetője és az adatok kezelője:<br />
-          <strong>Cégnév:</strong> Károlyház Kft.<br />
-          <strong>Székhely:</strong> [Ide jön a pontos cím]<br />
-          <strong>E-mail:</strong> info@konstantin29.hu
+  <body class="jogi-oldal">
+    <header class="fejlec">
+      <div class="fejlec-belso">
+        <a class="marka" href="index.html">
+          <span class="marka-jel" aria-hidden="true">K27</span>
+          <span class="marka-nev">Konstantin 27.</span>
+        </a>
+      </div>
+    </header>
+    <main id="tartalom" class="jogi">
+      <div class="kontener kontener-keskeny">
+        <a class="vissza" href="index.html">‹ Vissza a főoldalra</a>
+        <h1>Adatkezelési és süti tájékoztató</h1>
+        <p class="frissitve">Hatályos: <span class="helyorzo-szoveg">dátum megadandó</span></p>
+        <p class="helyorzo">
+          Ez a tájékoztató az oldal mostani működését írja le. Élesítés előtt
+          az üzemeltetőnek (vagy jogásznak) jóvá kell hagynia.
         </p>
 
-        <h2>2. Süti (Cookie) Szabályzat</h2>
-        <p>
-          Weboldalunk a megfelelő működés érdekében kis méretű szöveges
-          fájlokat, ún. sütiket (cookie-kat) használ. Ezeket a böngészője
-          tárolja el az Ön eszközén.
-        </p>
+        <h2>1. Az adatkezelő</h2>
+        <dl class="jogi-adatok">
+          <div><dt>Név</dt><dd>Arany Lakóházépítő Kft. (építtető) <span class="helyorzo-szoveg">ellenőrizendő</span></dd></div>
+          <div><dt>Székhely</dt><dd>5000 Szolnok, Századok utca 6.</dd></div>
+          <div><dt>E-mail</dt><dd class="helyorzo-szoveg">megadandó</dd></div>
+        </dl>
 
-        <h3>Milyen sütiket használunk?</h3>
+        <h2>2. Érdeklődés e-mailben vagy telefonon</h2>
+        <p>
+          Az oldal űrlapja nem küld és nem tárol adatot. Az „Érdeklődés
+          elküldése” gomb az Ön levelezőprogramjában nyit egy kitöltött
+          levelet, amelyet Ön küld el az értékesítőnek.
+        </p>
         <ul>
-          <li>
-            <strong>Elengedhetetlen (funkcionális) sütik:</strong> Ezek az oldal
-            alapvető működéséhez szükségesek. Weboldalunk jelenleg a
-            <code>localStorage</code> technológiát használja (<code
-              >k29_suti_elfogadva</code
-            >
-            néven), kizárólag arra a célra, hogy megjegyezze: Ön már elfogadta a
-            süti tájékoztatót, így a figyelmeztető sáv nem jelenik meg minden
-            oldalletöltésnél. Ezek a sütik nem gyűjtenek személyes adatokat.
-          </li>
-          <li>
-            <strong>Analitikai és Marketing sütik:</strong> Jelenleg weboldalunk
-            nem használ külső harmadik fél (pl. Google Analytics, Facebook)
-            által elhelyezett nyomkövető sütiket.
-          </li>
+          <li><strong>Kezelt adatok:</strong> név, e-mail cím, telefonszám (ha megadja), a kiválasztott lakás, az üzenet.</li>
+          <li><strong>Cél:</strong> az érdeklődés megválaszolása, bejárás egyeztetése.</li>
+          <li><strong>Jogalap:</strong> az Ön hozzájárulása (GDPR 6. cikk (1) a)).</li>
+          <li><strong>Megőrzés:</strong> <span class="helyorzo-szoveg">megadandó (pl. az érdeklődés lezárásától számított 1 év)</span></li>
         </ul>
 
-        <h2>3. Kapcsolatfelvételi űrlap és személyes adatok</h2>
-        <p>
-          Amikor Ön az oldalunkon található kapcsolatfelvételi űrlapot
-          használja, az alábbi személyes adatokat kérjük be: Név, E-mail cím,
-          Telefonszám. Az adatkezelés célja kizárólag az Ön által feltett
-          kérdések megválaszolása és a kapcsolattartás. Az adatokat harmadik
-          félnek nem adjuk át, és kérésére azokat azonnal töröljük
-          rendszerünkből.
-        </p>
+        <h2>3. Sütik és helyi tárolás</h2>
+        <ul>
+          <li>
+            <strong>Feltétlenül szükséges:</strong> az oldal a böngészője helyi
+            tárolójában (<code>localStorage</code>, <code>k29_suti_dontes</code>
+            néven) megjegyzi a süti-döntését. Ez nem személyes adat, és nem
+            kerül ki a böngészőből.
+          </li>
+          <li>
+            <strong>Külső tartalom – Google Térkép:</strong> a térkép a Google
+            szerveréről töltődik be, és a Google sütiket helyezhet el. Csak akkor
+            töltjük be, ha a sütisávon a „Külső tartalmakkal együtt” lehetőséget
+            választja, vagy a térképnél a „Térkép betöltése” gombra kattint.
+            Részletek:
+            <a href="https://policies.google.com/privacy?hl=hu" target="_blank" rel="noopener noreferrer"
+              >Google adatvédelmi irányelvek<span class="rejtett"> (új lapon nyílik meg)</span></a
+            >.
+          </li>
+          <li><strong>Statisztika, hirdetés:</strong> az oldal ilyen sütit nem használ.</li>
+        </ul>
+        <p>A döntését bármikor módosíthatja az oldal alján lévő „Süti-beállítások” gombbal.</p>
 
-        <h2>4. Felhasználói jogok</h2>
+        <h2>4. Az Ön jogai</h2>
         <p>
-          Ön jogosult tájékoztatást kérni személyes adatai kezeléséről, kérheti
-          azok helyesbítését, illetve törlését az info@konstantin29.hu e-mail
-          címen.
+          Tájékoztatást kérhet az adatai kezeléséről, kérheti azok
+          helyesbítését, törlését vagy a kezelés korlátozását, és visszavonhatja
+          a hozzájárulását. Panasszal a Nemzeti Adatvédelmi és
+          Információszabadság Hatósághoz (NAIH, 1055 Budapest, Falk Miksa utca
+          9–11., <a href="https://naih.hu" target="_blank" rel="noopener noreferrer">naih.hu<span class="rejtett"> (új lapon nyílik meg)</span></a>) fordulhat.
         </p>
       </div>
-    </section>
-
-    <!-- Ide jöhet a főoldalról a footer alsó sávja is -->
-    <div class="lablec-also jogi-lablec">
-      <p>
-        &copy; 2026 Konstantin 29. Minden jog fenntartva. | Generálkivitelező:
-        Károlyház Kft.
-      </p>
-    </div>
+    </main>
+    <footer class="lablec">
+      <div class="kontener lablec-belso">
+        <p>© 2026 Konstantin 27.</p>
+        <nav aria-label="Jogi információk">
+          <a href="impresszum.html">Impresszum</a>
+          <a href="adatkezeles.html" aria-current="page">Adatkezelési és süti tájékoztató</a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>
