@@ -1893,3 +1893,28 @@ body.jogi-oldal {
   font-size: 0.68rem;
   border-radius: 6px;
 }
+.haz-szamok .haz-szam-helyorzo {
+  font-size: var(--betu-meret-kicsi);
+  line-height: 1.4;
+  letter-spacing: 0;
+  min-height: 2.2em;
+}
+.lakas-kartya-helyorzo .lakas-kartya-gomb {
+  cursor: default;
+}
+.lakas-kartya-helyorzo .lakas-kartya-gomb:hover {
+  box-shadow: none;
+  transform: none;
+}
+[data-lakas-szuro][hidden],
+[data-szint-fulek][hidden],
+.jelmagyarazat[hidden] {
+  display: none;
+}
+.hero .helyorzo-szoveg {
+  color: var(--szin-arany);
+}
+.szint-rajz .kep-helyorzo {
+  max-width: 640px;
+  margin-inline: auto;
+}

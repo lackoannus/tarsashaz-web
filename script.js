@@ -133,26 +133,34 @@
     .filter(Boolean);
   var legkisebbAr = arak.length ? Math.min.apply(null, arak) : null;
   var vanMintaAr = D.lakasok.some(function (l) { return l.arMinta; });
+  // Ha még nincs lakás- vagy alaprajzadat, helyőrzők jelennek meg
+  var vanLakas = D.lakasok.length > 0;
+  var vanAlaprajz = D.szintek.length > 0;
 
   var tenyek = $("[data-tenyek]");
   if (tenyek) {
-    tenyek.appendChild(adatSor("Lakások", document.createTextNode(D.lakasok.length + " db")));
+    tenyek.appendChild(adatSor("Lakások", vanLakas ? document.createTextNode(D.lakasok.length + " db") : p.lakasokSzama ? document.createTextNode(p.lakasokSzama + " db") : arHelyorzo("Ide kerül: a lakások száma")));
     tenyek.appendChild(adatSor("Ár", legkisebbAr ? arElem({ arMinta: vanMintaAr }, arSzoveg(legkisebbAr) + "-tól") : arHelyorzo("Ide kerül: a legkisebb ár")));
     tenyek.appendChild(adatSor("Átadás", ertekVagyHelyorzo(p.atadas)));
   }
 
   var hazSzamok = $("[data-haz-szamok]");
   if (hazSzamok) {
-    var teruletek = D.lakasok.map(function (l) { return l.terulet; });
-    var minT = Math.floor(Math.min.apply(null, teruletek));
-    var maxT = Math.ceil(Math.max.apply(null, teruletek));
+    var teruletSav = null;
+    if (vanLakas) {
+      var teruletek = D.lakasok.map(function (l) { return l.terulet; });
+      teruletSav = Math.floor(Math.min.apply(null, teruletek)) + "–" + Math.ceil(Math.max.apply(null, teruletek));
+    }
     [
-      [String(D.lakasok.length), "lakás"],
-      [minT + "–" + maxT, "m² lakóterület"],
-      ["4 + fsz.", "szint, lifttel"],
-      ["8 + 8", "garázs és beálló"],
+      [vanLakas ? String(D.lakasok.length) : p.lakasokSzama ? String(p.lakasokSzama) : null, "lakás", "lakásszám"],
+      [teruletSav, "m² lakóterület", "méretek"],
+      [p.szintekRovid, p.lift === "Van" ? "szint, lifttel" : "szint", "szintek"],
+      [p.garazsRovid, "garázs és beálló", "garázsok"],
     ].forEach(function (sz) {
-      hazSzamok.appendChild(elem("li", null, [elem("strong", { text: sz[0] }), elem("span", { text: sz[1] })]));
+      var szam = sz[0]
+        ? elem("strong", { text: sz[0] })
+        : elem("strong", { class: "haz-szam-helyorzo" }, [helyorzoSzoveg("[Ide kerül: " + sz[2] + "]")]);
+      hazSzamok.appendChild(elem("li", null, [szam, elem("span", { text: sz[1] })]));
     });
   }
 
@@ -179,7 +187,7 @@
   var elsoLakasos = D.szintek.filter(function (s) {
     return s.lakasos !== false;
   })[0];
-  var aktivSzint = (elsoLakasos || D.szintek[0]).id;
+  var aktivSzint = vanAlaprajz ? (elsoLakasos || D.szintek[0]).id : null;
   var szintMegjegyzes = $("[data-szint-megjegyzes]");
 
   function svgElem(tag, attr) {
@@ -283,7 +291,15 @@
     });
   }
 
-  if (fulek && rajz) {
+  if (rajz && !vanAlaprajz) {
+    // Még nincs alaprajz: helyőrző kép, fülek és jelmagyarázat nélkül
+    if (fulek) fulek.hidden = true;
+    var jm = $(".jelmagyarazat");
+    if (jm) jm.hidden = true;
+    rajz.appendChild(kepHelyorzo("a Konstantin 29. szintalaprajzai, kattintható lakásokkal"));
+  }
+
+  if (fulek && rajz && vanAlaprajz) {
     D.szintek.forEach(function (s) {
       var db = D.lakasok.filter(function (l) {
         return l.szint === s.id;
@@ -329,7 +345,31 @@
   }
 
   /* ---------- Lakáslista: kártyák képpel ---------- */
-  if (lista) {
+  if (lista && !vanLakas) {
+    // Még nincs lakásadat: helyőrző kártyák
+    lista.innerHTML = "";
+    for (var h = 0; h < 6; h++) {
+      lista.appendChild(
+        elem("li", { class: "lakas-kartya lakas-kartya-helyorzo" }, [
+          elem("div", { class: "lakas-kartya-gomb" }, [
+            elem("span", { class: "lakas-kartya-kep" }, [
+              elem("img", { src: "kepek/helyorzo-kep.svg", alt: "", width: "800", height: "600", loading: "lazy" }),
+              elem("span", { class: "kep-cimke", text: "Ide kerül: belső kép" }),
+            ]),
+            elem("span", { class: "lakas-kartya-test" }, [
+              elem("span", { class: "lakas-kartya-fej" }, [elem("strong", null, [helyorzoSzoveg("[Ide kerül: lakás neve]")])]),
+              elem("span", { class: "lakas-kartya-szoba" }, [helyorzoSzoveg("[szint, szobák, alapterület, erkély]")]),
+              elem("span", { class: "lakas-kartya-lab" }, [elem("span", { class: "lakas-kartya-ar" }, [arHelyorzo("Ide kerül: bruttó ár")])]),
+            ]),
+          ]),
+        ])
+      );
+    }
+    var szuroUres = $("[data-lakas-szuro]");
+    if (szuroUres) szuroUres.hidden = true;
+  }
+
+  if (lista && vanLakas) {
     lista.innerHTML = "";
     D.lakasok.forEach(function (l) {
       var vanKep = l.belsoKepek && l.belsoKepek.length;
@@ -396,8 +436,12 @@
   if (osszesito) {
     var foglalt = D.lakasok.filter(function (l) { return l.allapot === "foglalt"; }).length;
     var eladva = D.lakasok.filter(function (l) { return l.allapot === "eladva"; }).length;
-    osszesito.textContent =
-      D.lakasok.length + " lakás · " + szabadok.length + " szabad · " + foglalt + " foglalt · " + eladva + " eladva";
+    if (vanLakas) {
+      osszesito.textContent =
+        D.lakasok.length + " lakás · " + szabadok.length + " szabad · " + foglalt + " foglalt · " + eladva + " eladva";
+    } else {
+      osszesito.appendChild(helyorzoSzoveg("[Ide kerül: a lakások száma és állapota. A Konstantin 29. alaprajzai még nem érkeztek meg.]"));
+    }
   }
 
   /* ---------- Lakás adatlap ---------- */
@@ -514,6 +558,9 @@
     arMegj.appendChild(document.createTextNode(" "));
     arMegj.appendChild(mintaSzoveg("A dőlt betűs árak mintaárak, a végleges árak később kerülnek a helyükre."));
   }
+
+  var garazsSor = $("[data-garazs]");
+  if (garazsSor) garazsSor.appendChild(ertekVagyHelyorzo(p.garazs, "[Ide kerül: hány gépkocsitároló és beálló van]"));
 
   var garazsAr = $("[data-garazs-ar]");
   if (garazsAr) {
