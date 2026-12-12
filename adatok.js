@@ -1,5 +1,5 @@
 /*
-  KONSTANTIN 27. – AZ OLDAL ÖSSZES ADATA EGY HELYEN
+  KONSTANTIN 29. – AZ OLDAL ÖSSZES ADATA EGY HELYEN
   =================================================
   Ha valami változik (ár, eladott lakás, telefonszám), CSAK ezt a fájlt kell
   átírni. A lakáslista, az alaprajz-választó, a lakás adatlapja, az űrlap és
@@ -28,8 +28,8 @@
 
 window.K29 = {
   projekt: {
-    nev: "Konstantin 27.",
-    cim: "5000 Szolnok, Konstantin utca 27.",
+    nev: "Konstantin 29.",
+    cim: "5000 Szolnok, Konstantin utca 29.",
     atadas: { minta: "2027. IV. negyedév" },
     lakasokSzama: 15,
     szintek: "Földszint + 4 szint (a felső kettő tetőtéri)",

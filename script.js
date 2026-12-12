@@ -595,7 +595,7 @@
         valaszto.appendChild(elem("option", { value: lakasNev(l), text: lakasNev(l) + " – " + szintNev(l.szint) + ", " + l.szobak + ", " + m2(l.terulet) }));
       });
     valaszto.appendChild(elem("option", { value: "Garázs / beálló / tároló", text: "Garázs / beálló / tároló" }));
-    valaszto.appendChild(elem("option", { value: "Konstantin 29. (értesítés, ha biztos)", text: "Konstantin 29. – értesítést kérek" }));
+    valaszto.appendChild(elem("option", { value: "Konstantin 27. (értesítés, ha biztos)", text: "Konstantin 27. – értesítést kérek" }));
   }
   var urlap = $("[data-urlap]");
   var urlapHiba = $("[data-urlap-hiba]");
@@ -627,7 +627,7 @@
         (f.uzenet.value || "");
       window.location.href =
         "mailto:" + e.email +
-        "?subject=" + encodeURIComponent("Érdeklődés – Konstantin 27., " + f.lakas.value) +
+        "?subject=" + encodeURIComponent("Érdeklődés – Konstantin 29., " + f.lakas.value) +
         "&body=" + encodeURIComponent(torzs);
     });
   }
